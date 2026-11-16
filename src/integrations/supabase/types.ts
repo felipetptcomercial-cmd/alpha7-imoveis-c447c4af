@@ -177,12 +177,58 @@ export type Database = {
           },
         ]
       }
+      lead_entregas: {
+        Row: {
+          created_at: string
+          destino: string
+          enviado_em: string | null
+          id: string
+          lead_id: string
+          payload: Json
+          status: string
+          tentativas: number
+          ultimo_erro: string | null
+        }
+        Insert: {
+          created_at?: string
+          destino: string
+          enviado_em?: string | null
+          id?: string
+          lead_id: string
+          payload: Json
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Update: {
+          created_at?: string
+          destino?: string
+          enviado_em?: string | null
+          id?: string
+          lead_id?: string
+          payload?: Json
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_entregas_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           aceite_privacidade: boolean
           codigo_ref: string
           contatado_em: string | null
           created_at: string
+          crm_id: string | null
+          crm_sincronizado_em: string | null
           email: string | null
           empreendimento_id: string | null
           fbclid: string | null
@@ -205,6 +251,8 @@ export type Database = {
           codigo_ref: string
           contatado_em?: string | null
           created_at?: string
+          crm_id?: string | null
+          crm_sincronizado_em?: string | null
           email?: string | null
           empreendimento_id?: string | null
           fbclid?: string | null
@@ -227,6 +275,8 @@ export type Database = {
           codigo_ref?: string
           contatado_em?: string | null
           created_at?: string
+          crm_id?: string | null
+          crm_sincronizado_em?: string | null
           email?: string | null
           empreendimento_id?: string | null
           fbclid?: string | null

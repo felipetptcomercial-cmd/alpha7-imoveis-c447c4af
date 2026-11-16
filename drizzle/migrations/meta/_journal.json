@@ -8,6 +8,13 @@
       "when": 1794851587284,
       "tag": "0000_alpha7_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794853331529,
+      "tag": "0001_create_lead_entregas_crm",
+      "breakpoints": true
     }
   ]
 }
