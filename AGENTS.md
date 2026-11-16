@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site-wide settings (WhatsApp number, CRECI, legal placeholders, logo) live only in src/config/site.ts — single place to edit.
+- Public listing reads use a publishable-key client inside server functions (src/lib/imoveis.functions.ts); leads/eventos are written only with the admin client inside server code — those tables have no anon/authenticated policies.
+- WhatsApp click tracking goes through the /api/public/track server route via sendBeacon so navigation is never blocked.
