@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Building2, ExternalLink, Handshake, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Handshake, MapPin, ShieldCheck } from "lucide-react";
 import { getOrigin } from "@/lib/imoveis.functions";
 import { IndependentNotice, SectionHeading } from "@/components/site/Content";
+import { OfficeMap, OfficeMapsLink } from "@/components/site/MapEmbed";
 import { SITE } from "@/config/site";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -30,7 +31,6 @@ export const Route = createFileRoute("/sobre")({
 });
 
 function SobrePage() {
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.endereco)}`;
   return (
     <>
       <section className="bg-graphite text-background">
@@ -64,7 +64,7 @@ function SobrePage() {
           <div className="lg:col-span-7">
             <SectionHeading eyebrow="Onde atendemos" title="Presencial no escritório ou online, como preferir" description="Nosso atendimento parte de um endereço fixo em São Paulo. Você pode agendar uma conversa no escritório ou falar com um consultor sem sair de casa." />
             <p className="mt-6 flex items-start gap-2 font-semibold"><MapPin className="mt-1 size-5 shrink-0 text-gold-dark" />{SITE.endereco}</p>
-            <a href={mapsUrl} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-gold-dark hover:underline">Ver escritório no mapa<ExternalLink className="size-4" /></a>
+            <OfficeMapsLink className="mt-3" />
           </div>
           <div className="rounded-xl bg-secondary p-7 lg:col-span-5">
             <h2 className="text-2xl font-bold">Comece pelo seu objetivo</h2>
@@ -75,17 +75,24 @@ function SobrePage() {
       </section>
 
       <section className="site-container py-16 md:py-20">
-        <div className="grid gap-10 rounded-xl border border-border bg-card p-6 md:grid-cols-2 md:p-10">
-          <div>
-            <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Dados da empresa</p>
-            <h2 className="mt-3 text-3xl font-bold">{SITE.name}</h2>
-            <dl className="mt-6 space-y-4 text-sm">
-              <div><dt className="font-bold">Registro</dt><dd className="mt-1 text-muted-foreground">{SITE.creci}</dd></div>
-              <div><dt className="font-bold">CNPJ</dt><dd className="mt-1 text-muted-foreground">{SITE.cnpj}</dd></div>
-              <div><dt className="font-bold">Endereço</dt><dd className="mt-1 text-muted-foreground">{SITE.endereco}</dd></div>
-            </dl>
+        <div className="rounded-xl border border-border bg-card p-6 md:p-10">
+          <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
+            <div>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Dados da empresa</p>
+              <h2 className="mt-3 text-3xl font-bold">{SITE.name}</h2>
+              <dl className="mt-6 space-y-4 text-sm">
+                <div><dt className="font-bold">Registro</dt><dd className="mt-1 text-muted-foreground">{SITE.creci}</dd></div>
+                <div><dt className="font-bold">CNPJ</dt><dd className="mt-1 text-muted-foreground">{SITE.cnpj}</dd></div>
+                <div><dt className="font-bold">Endereço</dt><dd className="mt-1 text-muted-foreground">{SITE.endereco}</dd></div>
+              </dl>
+            </div>
+            <div>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Onde estamos</p>
+              <OfficeMap className="mt-4" aspect="aspect-[16/10]" />
+              <OfficeMapsLink className="mt-3" />
+            </div>
           </div>
-          <div className="flex items-center border-t border-border pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0"><IndependentNotice /></div>
+          <div className="mt-10 border-t border-border pt-6"><IndependentNotice /></div>
         </div>
       </section>
     </>
