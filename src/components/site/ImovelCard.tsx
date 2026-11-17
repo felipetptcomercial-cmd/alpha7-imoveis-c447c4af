@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BedDouble, Building2, MapPin, Ruler } from "lucide-react";
+import { areaRangeLabel } from "@/lib/area";
 import type { Empreendimento } from "@/lib/imoveis.functions";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -13,11 +14,7 @@ export function dormsLabel(e: Pick<Empreendimento, "dorms_min" | "dorms_max">) {
 }
 
 export function areaLabel(e: Pick<Empreendimento, "tipologias">) {
-  const areas = (e.tipologias ?? []).map((tipologia) => tipologia.area_m2).filter(Boolean);
-  if (!areas.length) return "";
-  const min = Math.min(...areas);
-  const max = Math.max(...areas);
-  return min === max ? `${min} m²` : `${min} a ${max} m²`;
+  return areaRangeLabel(e.tipologias);
 }
 
 export function StatusBadge({ status }: { status: string }) {

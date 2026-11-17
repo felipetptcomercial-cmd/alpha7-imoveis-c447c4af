@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { AlertTriangle, ArrowLeft, MapPin } from "lucide-react";
+import { areaText, dormsText } from "@/lib/area";
 import { loadPublicEmpreendimento } from "@/lib/public-loaders";
 import { ImovelCard, StatusBadge, dormsLabel, areaLabel } from "@/components/site/ImovelCard";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -107,14 +108,14 @@ function Detalhe() {
             </dl>
           </section>
 
-          {item.tipologias.length > 0 && (
+          {(item.tipologias ?? []).length > 0 && (
             <section>
               <h2 className="text-2xl font-bold">Plantas e tipologias</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {item.tipologias.map((tipologia, tipologiaIndex) => (
+                {(item.tipologias ?? []).map((tipologia, tipologiaIndex) => (
                   <div key={tipologiaIndex} className="border-t border-gold/60 bg-card p-5">
-                    <p className="font-display text-2xl font-bold text-gold-dark">{tipologia.area_m2} m²</p>
-                    <p className="mt-1 font-semibold">{tipologia.dorms} dorm{tipologia.dorms === 1 ? "" : "s"}</p>
+                    {areaText(tipologia.area_m2) && <p className="font-display text-2xl font-bold text-gold-dark">{areaText(tipologia.area_m2)}</p>}
+                    {dormsText(tipologia.dorms) && <p className="mt-1 font-semibold">{dormsText(tipologia.dorms)}</p>}
                     {tipologia.descricao && <p className="mt-2 text-sm leading-6 text-muted-foreground">{tipologia.descricao}</p>}
                   </div>
                 ))}

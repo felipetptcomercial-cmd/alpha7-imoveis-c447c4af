@@ -3,7 +3,8 @@ import { getRequest } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-export type Tipologia = { dorms: number; area_m2: number; descricao?: string };
+// Área e dormitórios chegam do catálogo como TEXTO (ex.: "33 a 35 m²", "2 dormitórios").
+export type Tipologia = { dorms?: string | number | null; area_m2?: string | number | null; descricao?: string };
 export type Empreendimento = {
   id: string;
   slug: string;
