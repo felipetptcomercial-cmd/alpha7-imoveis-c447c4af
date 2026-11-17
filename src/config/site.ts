@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/logo-alpha7-transparente.png.asset.json";
+import logoAsset from "@/assets/logo-alpha7-dourada.png.asset.json";
 
 // Configuração central da marca e dos dados públicos da empresa.
 export const SITE = {

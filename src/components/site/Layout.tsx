@@ -14,7 +14,7 @@ const MENU = [
 ] as const;
 
 export function Logo({ footer = false }: { footer?: boolean }) {
-  return <img src={SITE.logoUrl} alt={`${SITE.name}, ${SITE.creci}`} className={cn("w-auto max-w-none", footer ? "h-14" : "h-10 md:h-11")} width={238} height={100} />;
+  return <img src={SITE.logoUrl} alt={`${SITE.name}, ${SITE.creci}`} className={cn("w-auto max-w-none", footer ? "h-14" : "h-11 md:h-12")} width={291} height={100} />;
 }
 
 function ContactStrip() {
