@@ -22,6 +22,13 @@
       "when": 1794925614406,
       "tag": "0002_lead_entregas_para_eventos",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794931689759,
+      "tag": "0003_hide_construtoras_status",
+      "breakpoints": true
     }
   ]
 }
