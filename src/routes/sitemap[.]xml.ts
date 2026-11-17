@@ -13,10 +13,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/minha-casa-minha-vida",
           "/como-comprar",
           "/sobre",
+          "/contato",
           "/privacidade",
-          ...(data ?? []).map((d) => `/imoveis/${d.slug}`),
+          ...(data ?? []).map((item) => `/imoveis/${item.slug}`),
         ];
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${origin}${u}</loc></url>`).join("")}</urlset>`;
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${origin}${url}</loc></url>`).join("")}</urlset>`;
         return new Response(xml, { headers: { "Content-Type": "application/xml" } });
       },
     },

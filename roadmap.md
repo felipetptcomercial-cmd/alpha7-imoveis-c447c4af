@@ -1,11 +1,9 @@
-# Redesign e conteúdo Alpha7
+# Nova captação e redesign Alpha7
 
-- [x] Aplicar logo oficial, favicon, compartilhamento e paleta dourado/grafite.
-- [x] Atualizar endereço e CNPJ, remover razão social e travessões separadores.
-- [x] Criar cabeçalho completo, menu móvel e rodapé institucional.
-- [x] Criar listagem geral com filtros e atalhos navegáveis por região.
-- [x] Criar Minha Casa Minha Vida, Como comprar e Sobre com SSR e metadados.
-- [x] Reformular Home e cards com direção editorial e conteúdo do programa.
-- [x] Concluir payload versionado para CRM, envio assinado e rota de reenvio protegida.
-- [x] Atualizar testes e validar fluxos centrais no navegador.
-- [x] Revisar pendências de configuração e concluir entrega.
+- [x] Remover canal antigo, eventos, links, textos, número e verde de todo o código.
+- [x] Substituir pela logo PNG transparente e remover o asset anterior.
+- [x] Expandir formulário com catálogo, observação e preferências opcionais, mantendo CRM e validações.
+- [x] Remover navegação por zona e apresentar atendimento presencial/online com endereço e mapa.
+- [x] Redesenhar Home, cabeçalho, cards, páginas institucionais e rodapé com grafite, off-white e dourado discreto.
+- [x] Atualizar testes, revisar referências proibidas e validar fluxo completo no navegador.
+- [x] Salvar a versão final e informar mudanças por arquivo.

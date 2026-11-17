@@ -9,17 +9,13 @@ import { routeTree } from "@/routeTree.gen";
 describe("App routing", () => {
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
     const matches = router.matchRoutes("/");
-
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it.each(["/imoveis", "/minha-casa-minha-vida", "/como-comprar", "/sobre", "/privacidade"])("matches the content route %s", (path) => {
+  it.each(["/imoveis", "/minha-casa-minha-vida", "/como-comprar", "/sobre", "/contato", "/privacidade"])("matches the content route %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
     const matches = router.matchRoutes(path);
-
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });

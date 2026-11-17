@@ -30,19 +30,6 @@ export type LeadDeliveryInput = {
   referrer: string | null;
 };
 
-export type EventDeliveryInput = {
-  id: string;
-  created_at: string;
-  empreendimento_id: string | null;
-  utm_source: string | null;
-  utm_medium: string | null;
-  utm_campaign: string | null;
-  fbclid: string | null;
-  gclid: string | null;
-  landing_path: string | null;
-  referrer: string | null;
-};
-
 function crmConfig() {
   const url = process.env["CRM_WEBHOOK_URL"]?.trim();
   const secret = process.env["CRM_WEBHOOK_SECRET"]?.trim();
@@ -66,26 +53,6 @@ export async function enqueueLeadDelivery(lead: LeadDeliveryInput) {
     await deliverCrm(data.id);
   } catch (error) {
     console.error("Falha ao enfileirar contato para o CRM", error);
-  }
-}
-
-export async function enqueueEventDelivery(event: EventDeliveryInput) {
-  try {
-    const payload = {
-      versao: 1,
-      tipo: "whatsapp_click",
-      gerado_em: new Date().toISOString(),
-      evento: { ...event, tipo: "whatsapp_click" },
-    } satisfies Record<string, Json>;
-    const { data, error } = await supabaseAdmin.from("lead_entregas").insert({
-      evento_id: event.id,
-      destino: "crm",
-      payload,
-    }).select("id").single();
-    if (error) throw error;
-    await deliverCrm(data.id);
-  } catch (error) {
-    console.error("Falha ao enfileirar evento para o CRM", error);
   }
 }
 

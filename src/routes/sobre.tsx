@@ -1,55 +1,57 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { BadgeCheck, Building2, Handshake, MapPin, ShieldCheck } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, BadgeCheck, Building2, ExternalLink, Handshake, MapPin, ShieldCheck } from "lucide-react";
 import { getOrigin } from "@/lib/imoveis.functions";
-import { IndependentNotice, RegionLinks, SectionHeading } from "@/components/site/Content";
-import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { IndependentNotice, SectionHeading } from "@/components/site/Content";
 import { SITE } from "@/config/site";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/sobre")({
   loader: () => getOrigin(),
-  head: ({ loaderData: o = "" }) => {
+  head: ({ loaderData: origin = "" }) => {
     const title = `Sobre a ${SITE.name} | ${SITE.creci}`;
     const description = "Conheça a Alpha7 Imóveis, imobiliária independente especializada em apartamentos novos e Minha Casa Minha Vida em São Paulo.";
-    const img = `${o}/images/alpha7-share.jpg`;
+    const image = `${origin}/images/alpha7-share.jpg`;
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:url", content: `${o}/sobre` },
+        { property: "og:url", content: `${origin}/sobre` },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(o ? [{ property: "og:image", content: img }, { name: "twitter:image", content: img }] : []),
+        ...(origin ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
       ],
-      links: [{ rel: "canonical", href: `${o}/sobre` }],
+      links: [{ rel: "canonical", href: `${origin}/sobre` }],
     };
   },
   component: SobrePage,
 });
 
 function SobrePage() {
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.endereco)}`;
   return (
     <>
-      <section className="bg-hero text-background">
-        <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">{SITE.creci}</p>
+      <section className="bg-graphite text-background">
+        <div className="site-container py-14 md:py-20">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-light">{SITE.creci}</p>
           <div className="gold-rule mt-4" />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Uma imobiliária para orientar suas escolhas</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/75">A Alpha7 Imóveis apresenta apartamentos novos de diferentes construtoras e acompanha você na compra, com foco no Minha Casa Minha Vida.</p>
+          <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-tight md:text-6xl">Uma imobiliária para orientar suas escolhas</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-background/70">A Alpha7 Imóveis apresenta apartamentos novos de diferentes construtoras e acompanha você na compra, com foco no Minha Casa Minha Vida.</p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:py-20 lg:grid-cols-2">
-        <div>
+      <section className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
           <SectionHeading eyebrow="Quem somos" title="Atendimento próximo, comparação independente" />
-          <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
+          <div className="mt-6 space-y-4 leading-7 text-muted-foreground">
             <p>Somos uma imobiliária de São Paulo especializada na revenda de apartamentos novos. Nosso trabalho é entender o seu momento, apresentar alternativas e explicar cada etapa da compra.</p>
             <p>Você pode comparar opções de diferentes construtoras sem pagar pelo nosso atendimento. As condições comerciais são as mesmas oferecidas pelas incorporadoras.</p>
             <p>Nossa atuação com Minha Casa Minha Vida inclui orientação sobre faixas de renda, documentos, FGTS e financiamento, sem promessa de aprovação.</p>
           </div>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:col-span-6">
           <Value icon={<ShieldCheck />} title={SITE.creci} text="Registro no Conselho Regional de Corretores de Imóveis." />
           <Value icon={<Handshake />} title="Atendimento sem custo" text="Você não paga pela orientação da Alpha7 na compra." />
           <Value icon={<Building2 />} title="Várias construtoras" text="Alternativas para comparar localização, planta e estágio da obra." />
@@ -58,28 +60,32 @@ function SobrePage() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:py-20">
-          <SectionHeading eyebrow="Onde atuamos" title="Todas as regiões de São Paulo" description="Escolha uma região para ver os empreendimentos cadastrados. Se não encontrar o que procura, consulte outras opções pelo WhatsApp." />
-          <RegionLinks className="mt-8" />
+        <div className="site-container grid gap-10 py-16 md:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <SectionHeading eyebrow="Onde atendemos" title="Presencial no escritório ou online, como preferir" description="Nosso atendimento parte de um endereço fixo em São Paulo. Você pode agendar uma conversa no escritório ou falar com um consultor sem sair de casa." />
+            <p className="mt-6 flex items-start gap-2 font-semibold"><MapPin className="mt-1 size-5 shrink-0 text-gold-dark" />{SITE.endereco}</p>
+            <a href={mapsUrl} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-gold-dark hover:underline">Ver escritório no mapa<ExternalLink className="size-4" /></a>
+          </div>
+          <div className="rounded-xl bg-secondary p-7 lg:col-span-5">
+            <h2 className="text-2xl font-bold">Comece pelo seu objetivo</h2>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">Preencha o formulário com seus dados e preferências. Um consultor vai retornar para combinar o melhor formato de atendimento.</p>
+            <Link to="/contato" className={cn(buttonVariants({ size: "lg" }), "mt-6")}>Falar com um consultor<ArrowRight /></Link>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
-        <div className="grid gap-10 rounded-2xl bg-secondary p-6 md:grid-cols-2 md:p-10">
+      <section className="site-container py-16 md:py-20">
+        <div className="grid gap-10 rounded-xl border border-border bg-card p-6 md:grid-cols-2 md:p-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-dark">Dados da empresa</p>
-            <h2 className="mt-3 text-3xl font-extrabold">{SITE.name}</h2>
+            <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Dados da empresa</p>
+            <h2 className="mt-3 text-3xl font-bold">{SITE.name}</h2>
             <dl className="mt-6 space-y-4 text-sm">
               <div><dt className="font-bold">Registro</dt><dd className="mt-1 text-muted-foreground">{SITE.creci}</dd></div>
               <div><dt className="font-bold">CNPJ</dt><dd className="mt-1 text-muted-foreground">{SITE.cnpj}</dd></div>
-              <div><dt className="font-bold">Endereço</dt><dd className="mt-1 flex gap-2 text-muted-foreground"><MapPin className="mt-0.5 size-4 shrink-0" />{SITE.endereco}</dd></div>
-              <div><dt className="font-bold">Instagram</dt><dd className="mt-1"><a href={SITE.instagram} target="_blank" rel="noopener" className="font-semibold text-gold-dark hover:underline">@alpha7.imoveis</a></dd></div>
+              <div><dt className="font-bold">Endereço</dt><dd className="mt-1 text-muted-foreground">{SITE.endereco}</dd></div>
             </dl>
           </div>
-          <div className="flex flex-col justify-between gap-8 rounded-xl bg-card p-6">
-            <IndependentNotice />
-            <div><h3 className="text-xl font-bold">Fale com a Alpha7</h3><p className="mt-2 text-sm text-muted-foreground">Atendimento pelo WhatsApp para você tirar dúvidas e conhecer opções.</p><WhatsAppLink className="mt-5">Conversar agora</WhatsAppLink></div>
-          </div>
+          <div className="flex items-center border-t border-border pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0"><IndependentNotice /></div>
         </div>
       </section>
     </>
@@ -87,5 +93,5 @@ function SobrePage() {
 }
 
 function Value({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
-  return <article className="rounded-xl border border-border bg-card p-5"><div className="text-gold-dark [&_svg]:size-6">{icon}</div><h2 className="mt-4 text-lg font-bold">{title}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></article>;
+  return <article className="bg-card p-6"><div className="text-gold-dark [&_svg]:size-5">{icon}</div><h2 className="mt-6 text-lg font-bold">{title}</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p></article>;
 }

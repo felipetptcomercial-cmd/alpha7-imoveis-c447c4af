@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeDollarSign, Check, FileText, Landmark, PiggyBank, WalletCards } from "lucide-react";
 import { getOrigin } from "@/lib/imoveis.functions";
 import { FaixasResumo, McmvDisclaimer, SectionHeading } from "@/components/site/Content";
-import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { SITE } from "@/config/site";
 
 export const Route = createFileRoute("/minha-casa-minha-vida")({
@@ -40,23 +41,23 @@ function McmvPage() {
   return (
     <>
       <section className="bg-hero text-background">
-        <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+        <div className="site-container py-14 md:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Programa habitacional</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">Minha Casa Minha Vida explicado para a sua realidade</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/75">Entenda as faixas de renda, os documentos e as possibilidades de uso do FGTS. A Alpha7 orienta você sem prometer aprovação.</p>
-          <WhatsAppLink className="mt-8" extra="Quero entender meu enquadramento no Minha Casa Minha Vida.">Conversar sobre meu enquadramento</WhatsAppLink>
+          <Link to="/contato" className={cn(buttonVariants({ size: "xl" }), "mt-8")}>Conversar sobre meu enquadramento</Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+      <section className="site-container py-16 md:py-20">
         <SectionHeading eyebrow="Faixas de referência" title="O enquadramento começa pela renda familiar" description="A composição da renda e as regras da operação influenciam o enquadramento. Estes valores são referências gerais do programa, não exigências de um empreendimento específico." />
         <div className="mt-9"><FaixasResumo /></div>
         <div className="mt-6"><McmvDisclaimer /></div>
       </section>
 
       <section className="bg-graphite text-background">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="site-container py-16 md:py-20">
           <SectionHeading dark eyebrow="Quem pode participar" title="Alguns critérios são avaliados em conjunto" description="A análise considera a sua situação cadastral, a renda familiar e as regras oficiais vigentes." />
           <div className="mt-9 grid gap-4 md:grid-cols-3">
             <InfoDark icon={<BadgeDollarSign />} title="Renda comprovada" text="A renda familiar precisa ser demonstrada pelos documentos aceitos na operação. Informais também podem apresentar comprovação, conforme avaliação." />
@@ -84,7 +85,7 @@ function McmvPage() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div className="site-container py-16 md:py-20">
           <SectionHeading eyebrow="Financiamento Caixa" title="Da simulação à contratação" description="A Caixa ou outra instituição participante avalia o crédito e as condições da operação. A Alpha7 acompanha a organização do processo junto com você." />
           <ol className="mt-9 grid gap-4 md:grid-cols-4">
             {["Simulação com seus dados", "Envio e conferência dos documentos", "Análise de crédito e enquadramento", "Assinatura do contrato e registro"].map((step, i) => <li key={step} className="border-t-2 border-primary pt-4"><span className="font-display text-3xl font-extrabold text-primary">0{i + 1}</span><p className="mt-3 font-semibold">{step}</p></li>)}
@@ -93,10 +94,12 @@ function McmvPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 text-center md:py-20">
-        <h2 className="text-3xl font-extrabold">Quer avaliar o seu caso?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Converse com um consultor e receba orientação sobre os próximos passos, sem custo de atendimento.</p>
-        <WhatsAppLink className="mt-7" extra="Quero entender o Minha Casa Minha Vida e avaliar meu caso.">Falar com um consultor</WhatsAppLink>
+      <section className="site-container py-16 md:py-20">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-bold">Quer avaliar o seu caso?</h2>
+          <p className="mt-3 text-muted-foreground">Envie seus dados e receba orientação sobre os próximos passos, sem custo de atendimento.</p>
+          <Link to="/contato" className={cn(buttonVariants({ size: "xl" }), "mt-7")}>Falar com um consultor</Link>
+        </div>
       </section>
     </>
   );

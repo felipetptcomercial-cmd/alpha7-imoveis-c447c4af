@@ -11,13 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComoComprarRouteImport } from './routes/como-comprar'
+import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as MinhaCasaMinhaVidaRouteImport } from './routes/minha-casa-minha-vida'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as ImoveisIndexRouteImport } from './routes/imoveis.index'
 import { Route as ImoveisSlugRouteImport } from './routes/imoveis.$slug'
-import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as ApiPublicCrmReenviarRouteImport } from './routes/api/public/crm/reenviar'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const ComoComprarRoute = ComoComprarRouteImport.update({
   id: '/como-comprar',
   path: '/como-comprar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MinhaCasaMinhaVidaRoute = MinhaCasaMinhaVidaRouteImport.update({
@@ -60,11 +65,6 @@ const ImoveisSlugRoute = ImoveisSlugRouteImport.update({
   path: '/imoveis/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
-  id: '/api/public/track',
-  path: '/api/public/track',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicCrmReenviarRoute = ApiPublicCrmReenviarRouteImport.update({
   id: '/api/public/crm/reenviar',
   path: '/api/public/crm/reenviar',
@@ -74,38 +74,38 @@ const ApiPublicCrmReenviarRoute = ApiPublicCrmReenviarRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/como-comprar': typeof ComoComprarRoute
+  '/contato': typeof ContatoRoute
   '/minha-casa-minha-vida': typeof MinhaCasaMinhaVidaRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/imoveis/$slug': typeof ImoveisSlugRoute
   '/imoveis/': typeof ImoveisIndexRoute
-  '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/crm/reenviar': typeof ApiPublicCrmReenviarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/como-comprar': typeof ComoComprarRoute
+  '/contato': typeof ContatoRoute
   '/minha-casa-minha-vida': typeof MinhaCasaMinhaVidaRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/imoveis/$slug': typeof ImoveisSlugRoute
   '/imoveis': typeof ImoveisIndexRoute
-  '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/crm/reenviar': typeof ApiPublicCrmReenviarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/como-comprar': typeof ComoComprarRoute
+  '/contato': typeof ContatoRoute
   '/minha-casa-minha-vida': typeof MinhaCasaMinhaVidaRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/imoveis/$slug': typeof ImoveisSlugRoute
   '/imoveis/': typeof ImoveisIndexRoute
-  '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/crm/reenviar': typeof ApiPublicCrmReenviarRoute
 }
 export interface FileRouteTypes {
@@ -113,50 +113,50 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/como-comprar'
+    | '/contato'
     | '/minha-casa-minha-vida'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/imoveis/$slug'
     | '/imoveis/'
-    | '/api/public/track'
     | '/api/public/crm/reenviar'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/como-comprar'
+    | '/contato'
     | '/minha-casa-minha-vida'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/imoveis/$slug'
     | '/imoveis'
-    | '/api/public/track'
     | '/api/public/crm/reenviar'
   id:
     | '__root__'
     | '/'
     | '/como-comprar'
+    | '/contato'
     | '/minha-casa-minha-vida'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/imoveis/$slug'
     | '/imoveis/'
-    | '/api/public/track'
     | '/api/public/crm/reenviar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComoComprarRoute: typeof ComoComprarRoute
+  ContatoRoute: typeof ContatoRoute
   MinhaCasaMinhaVidaRoute: typeof MinhaCasaMinhaVidaRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   ImoveisSlugRoute: typeof ImoveisSlugRoute
   ImoveisIndexRoute: typeof ImoveisIndexRoute
-  ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   ApiPublicCrmReenviarRoute: typeof ApiPublicCrmReenviarRoute
 }
 
@@ -174,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/como-comprar'
       fullPath: '/como-comprar'
       preLoaderRoute: typeof ComoComprarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/minha-casa-minha-vida': {
@@ -218,13 +225,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImoveisSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/track': {
-      id: '/api/public/track'
-      path: '/api/public/track'
-      fullPath: '/api/public/track'
-      preLoaderRoute: typeof ApiPublicTrackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/crm/reenviar': {
       id: '/api/public/crm/reenviar'
       path: '/api/public/crm/reenviar'
@@ -238,13 +238,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComoComprarRoute: ComoComprarRoute,
+  ContatoRoute: ContatoRoute,
   MinhaCasaMinhaVidaRoute: MinhaCasaMinhaVidaRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   ImoveisSlugRoute: ImoveisSlugRoute,
   ImoveisIndexRoute: ImoveisIndexRoute,
-  ApiPublicTrackRoute: ApiPublicTrackRoute,
   ApiPublicCrmReenviarRoute: ApiPublicCrmReenviarRoute,
 }
 export const routeTree = rootRouteImport

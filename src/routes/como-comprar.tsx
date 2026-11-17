@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookmarkCheck, Calculator, FileSignature, Files, KeyRound } from "lucide-react";
 import { getOrigin } from "@/lib/imoveis.functions";
 import { SectionHeading } from "@/components/site/Content";
-import { WhatsAppLink } from "@/components/site/WhatsAppLink";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { SITE } from "@/config/site";
 
 export const Route = createFileRoute("/como-comprar")({
@@ -65,7 +66,7 @@ function ComoComprarPage() {
   return (
     <>
       <section className="bg-graphite text-background">
-        <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+        <div className="site-container py-14 md:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Compra acompanhada</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Da primeira simulação à entrega das chaves</h1>
@@ -73,7 +74,7 @@ function ComoComprarPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 md:py-20">
+      <section className="site-container py-16 md:py-20">
         <SectionHeading eyebrow="Passo a passo" title="Um processo claro, sem atalhos" description="Os prazos e documentos variam por empreendimento e por perfil de comprador. O financiamento está sujeito a análise de crédito e enquadramento." />
         <ol className="mt-12 space-y-0">
           {etapas.map(({ icon: Icon, title, text, detail }, index) => (
@@ -94,10 +95,12 @@ function ComoComprarPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 text-center">
-        <h2 className="text-3xl font-extrabold">Comece por uma conversa</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Conte seu objetivo e receba orientação sobre a primeira etapa.</p>
-        <WhatsAppLink className="mt-7" extra="Quero entender o passo a passo para comprar um apartamento.">Iniciar atendimento</WhatsAppLink>
+      <section className="site-container py-16 md:py-20">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-bold">Comece por uma conversa</h2>
+          <p className="mt-3 text-muted-foreground">Conte seu objetivo e receba orientação sobre a primeira etapa.</p>
+          <Link to="/contato" className={cn(buttonVariants({ size: "xl" }), "mt-7")}>Iniciar atendimento</Link>
+        </div>
       </section>
     </>
   );
