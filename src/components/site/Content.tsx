@@ -1,8 +1,38 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeDollarSign, Building, Landmark, PiggyBank, WalletCards } from "lucide-react";
+import seloMcmv from "@/assets/selo-mcmv.png.asset.json";
 import { MCMV_AVISO, MCMV_FAIXAS } from "@/config/mcmv";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+
+/**
+ * Selo informativo do programa federal Minha Casa Minha Vida.
+ * O texto do selo é escuro: em superfície escura ele entra dentro de um cartão
+ * branco para continuar legível. Proporção original preservada (866x758).
+ */
+export function SeloMcmv({
+  className,
+  heightClass = "h-16 md:h-20",
+  onDark = false,
+}: {
+  className?: string;
+  heightClass?: string;
+  onDark?: boolean;
+}) {
+  const selo = (
+    <img
+      src={seloMcmv.url}
+      alt="Programa Minha Casa Minha Vida"
+      width={866}
+      height={758}
+      loading="lazy"
+      decoding="async"
+      className={cn("w-auto", heightClass, className)}
+    />
+  );
+  if (!onDark) return selo;
+  return <div className="inline-flex rounded-xl bg-card p-3 shadow-card">{selo}</div>;
+}
 
 export function SectionHeading({ eyebrow, title, description, dark = false }: { eyebrow?: string; title: string; description?: string; dark?: boolean }) {
   return (

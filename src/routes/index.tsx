@@ -7,7 +7,7 @@ import { EmpreendimentoFilters } from "@/components/site/EmpreendimentoFilters";
 import { filterEmpreendimentos, type CatalogFilters } from "@/lib/catalog-filters";
 import { ContactSection } from "@/components/site/ContactSection";
 import { CatalogLoadNotice } from "@/components/site/CatalogLoadNotice";
-import { McmvCards, McmvDisclaimer, McmvLink, SectionHeading } from "@/components/site/Content";
+import { McmvCards, McmvDisclaimer, McmvLink, SectionHeading, SeloMcmv } from "@/components/site/Content";
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -73,7 +73,10 @@ function Index() {
 
       <section id="mcmv" className="site-container scroll-mt-24 py-16 md:py-24">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7"><SectionHeading eyebrow="Minha Casa Minha Vida" title="Orientação para transformar possibilidade em plano" description="Entenda faixas, documentos, FGTS e financiamento antes de escolher. O enquadramento depende das regras vigentes e da análise de crédito." /></div>
+          <div className="flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-start lg:col-span-7">
+            <SeloMcmv heightClass="h-16 md:h-[5.25rem]" className="sm:mt-1" />
+            <div className="min-w-0"><SectionHeading eyebrow="Minha Casa Minha Vida" title="Orientação para transformar possibilidade em plano" description="Entenda faixas, documentos, FGTS e financiamento antes de escolher. O enquadramento depende das regras vigentes e da análise de crédito." /></div>
+          </div>
           <div className="lg:col-span-5 lg:justify-self-end"><McmvLink /></div>
         </div>
         <div className="mt-10"><McmvCards /></div>

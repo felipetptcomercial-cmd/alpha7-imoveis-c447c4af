@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeDollarSign, Check, FileText, Landmark, PiggyBank, WalletCards } from "lucide-react";
 import { loadPublicOrigin } from "@/lib/public-loaders";
-import { FaixasResumo, McmvDisclaimer, SectionHeading } from "@/components/site/Content";
+import { FaixasResumo, McmvDisclaimer, SectionHeading, SeloMcmv } from "@/components/site/Content";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/config/site";
@@ -42,7 +42,8 @@ function McmvPage() {
     <>
       <section className="bg-hero text-background">
         <div className="site-container py-14 md:py-20">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Programa habitacional</p>
+          <SeloMcmv onDark heightClass="h-24 md:h-[7rem]" />
+          <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Programa habitacional</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">Minha Casa Minha Vida explicado para a sua realidade</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/75">Entenda as faixas de renda, os documentos e as possibilidades de uso do FGTS. A Alpha7 orienta você sem prometer aprovação.</p>
@@ -51,7 +52,10 @@ function McmvPage() {
       </section>
 
       <section className="site-container py-16 md:py-20">
-        <SectionHeading eyebrow="Faixas de referência" title="O enquadramento começa pela renda familiar" description="A composição da renda e as regras da operação influenciam o enquadramento. Estes valores são referências gerais do programa, não exigências de um empreendimento específico." />
+        <div className="flex min-w-0 flex-col items-start gap-5 sm:flex-row sm:items-start">
+          <SeloMcmv heightClass="h-16 md:h-20" className="sm:mt-1" />
+          <div className="min-w-0"><SectionHeading eyebrow="Faixas de referência" title="O enquadramento começa pela renda familiar" description="A composição da renda e as regras da operação influenciam o enquadramento. Estes valores são referências gerais do programa, não exigências de um empreendimento específico." /></div>
+        </div>
         <div className="mt-9"><FaixasResumo /></div>
         <div className="mt-6"><McmvDisclaimer /></div>
       </section>
