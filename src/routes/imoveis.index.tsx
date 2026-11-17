@@ -15,9 +15,9 @@ type ImoveisSearch = { zona?: Zona; dorms?: Dorm; status?: Status };
 export const Route = createFileRoute("/imoveis/")({
   validateSearch: (input): ImoveisSearch => {
     const result: ImoveisSearch = {};
-    if (ZONAS.includes(input.zona as Zona)) result.zona = input.zona as Zona;
-    if (DORMS.includes(input.dorms as Dorm)) result.dorms = input.dorms as Dorm;
-    if (STATUS_OBRA.includes(input.status as Status)) result.status = input.status as Status;
+    if (ZONAS.includes(input["zona"] as Zona)) result.zona = input["zona"] as Zona;
+    if (DORMS.includes(input["dorms"] as Dorm)) result.dorms = input["dorms"] as Dorm;
+    if (STATUS_OBRA.includes(input["status"] as Status)) result.status = input["status"] as Status;
     return result;
   },
   loader: () => listEmpreendimentos(),
@@ -120,7 +120,7 @@ function ImoveisPage() {
   );
 }
 
-function FilterRow({ label, options, current, onSelect }: { label: string; options: readonly string[]; current?: string; onSelect: (value: string) => void }) {
+function FilterRow({ label, options, current, onSelect }: { label: string; options: readonly string[]; current?: string | undefined; onSelect: (value: string) => void }) {
   return (
     <div className="flex flex-col gap-2 md:flex-row md:items-center">
       <span className="w-20 shrink-0 text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</span>

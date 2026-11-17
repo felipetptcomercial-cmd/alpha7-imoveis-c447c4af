@@ -18,6 +18,7 @@ import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as ImoveisIndexRouteImport } from './routes/imoveis.index'
 import { Route as ImoveisSlugRouteImport } from './routes/imoveis.$slug'
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
+import { Route as ApiPublicCrmReenviarRouteImport } from './routes/api/public/crm/reenviar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
   path: '/api/public/track',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCrmReenviarRoute = ApiPublicCrmReenviarRouteImport.update({
+  id: '/api/public/crm/reenviar',
+  path: '/api/public/crm/reenviar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/imoveis/$slug': typeof ImoveisSlugRoute
   '/imoveis/': typeof ImoveisIndexRoute
   '/api/public/track': typeof ApiPublicTrackRoute
+  '/api/public/crm/reenviar': typeof ApiPublicCrmReenviarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/imoveis/$slug': typeof ImoveisSlugRoute
   '/imoveis': typeof ImoveisIndexRoute
   '/api/public/track': typeof ApiPublicTrackRoute
+  '/api/public/crm/reenviar': typeof ApiPublicCrmReenviarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/imoveis/$slug': typeof ImoveisSlugRoute
   '/imoveis/': typeof ImoveisIndexRoute
   '/api/public/track': typeof ApiPublicTrackRoute
+  '/api/public/crm/reenviar': typeof ApiPublicCrmReenviarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/imoveis/$slug'
     | '/imoveis/'
     | '/api/public/track'
+    | '/api/public/crm/reenviar'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/imoveis/$slug'
     | '/imoveis'
     | '/api/public/track'
+    | '/api/public/crm/reenviar'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/imoveis/$slug'
     | '/imoveis/'
     | '/api/public/track'
+    | '/api/public/crm/reenviar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   ImoveisSlugRoute: typeof ImoveisSlugRoute
   ImoveisIndexRoute: typeof ImoveisIndexRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
+  ApiPublicCrmReenviarRoute: typeof ApiPublicCrmReenviarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTrackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/crm/reenviar': {
+      id: '/api/public/crm/reenviar'
+      path: '/api/public/crm/reenviar'
+      fullPath: '/api/public/crm/reenviar'
+      preLoaderRoute: typeof ApiPublicCrmReenviarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImoveisSlugRoute: ImoveisSlugRoute,
   ImoveisIndexRoute: ImoveisIndexRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
+  ApiPublicCrmReenviarRoute: ApiPublicCrmReenviarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

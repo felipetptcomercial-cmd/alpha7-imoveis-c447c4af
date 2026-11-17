@@ -13,8 +13,8 @@ export function SectionHeading({ eyebrow, title, description, dark = false }: { 
     <div className="max-w-2xl">
       {eyebrow && <p className={cn("text-xs font-bold uppercase tracking-[0.18em]", dark ? "text-gold-light" : "text-gold-dark")}>{eyebrow}</p>}
       <div className="gold-rule mt-4" />
-      <h2 className={cn("mt-5 text-3xl font-extrabold leading-tight md:text-4xl", dark && "text-primary-foreground")}>{title}</h2>
-      {description && <p className={cn("mt-4 text-base leading-relaxed text-muted-foreground", dark && "text-primary-foreground/70")}>{description}</p>}
+      <h2 className={cn("mt-5 text-3xl font-extrabold leading-tight md:text-4xl", dark && "text-background")}>{title}</h2>
+      {description && <p className={cn("mt-4 text-base leading-relaxed text-muted-foreground", dark && "text-background/70")}>{description}</p>}
     </div>
   );
 }
@@ -94,7 +94,7 @@ export function McmvDisclaimer() {
 
 export function IndependentNotice({ dark = false }: { dark?: boolean }) {
   return (
-    <p className={cn("flex gap-3 text-sm leading-relaxed", dark ? "text-primary-foreground/65" : "text-muted-foreground")}>
+    <p className={cn("flex gap-3 text-sm leading-relaxed", dark ? "text-background/65" : "text-muted-foreground")}>
       <Building className="mt-0.5 size-5 shrink-0 text-gold-dark" />
       A Alpha7 Imóveis é uma imobiliária parceira independente. Este não é o site oficial das construtoras. Imagens meramente ilustrativas. Informações sujeitas a alteração e disponibilidade.
     </p>

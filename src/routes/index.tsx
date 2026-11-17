@@ -56,20 +56,20 @@ function Index() {
 
   return (
     <>
-      <section className="bg-hero text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-12 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+      <section className="bg-hero text-background">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-12 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Minha Casa Minha Vida · São Paulo</p>
             <div className="gold-rule mt-5" />
             <h1 className="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.04] md:text-6xl">Seu apartamento novo começa com uma escolha bem orientada.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/75">Compare opções de construtoras em São Paulo e entenda o Minha Casa Minha Vida com atendimento sem custo.</p>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary-foreground/80">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-background/75">Compare opções de construtoras em São Paulo e entenda o Minha Casa Minha Vida com atendimento sem custo.</p>
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-background/80">
               <span className="inline-flex items-center gap-2"><BadgeCheck className="size-4 text-gold-light" />Mesmas condições da construtora</span>
               <span className="inline-flex items-center gap-2"><ShieldCheck className="size-4 text-gold-light" />{SITE.creci}</span>
             </div>
           </div>
 
-          <div className="space-y-5 rounded-2xl border border-primary-foreground/10 bg-card p-5 text-card-foreground shadow-card md:p-7">
+          <div className="min-w-0 space-y-5 rounded-2xl border border-background/10 bg-card p-5 text-card-foreground shadow-card md:p-7">
             <div><p className="text-xs font-bold uppercase tracking-widest text-gold-dark">Atendimento personalizado</p><h2 className="mt-1 text-2xl font-bold">Conte o que você procura</h2></div>
             <Step n={1} label="Região">{ZONAS.map((z) => <Chip key={z} active={qZona === z} onClick={() => toggle(setQZona, qZona, z)}>{z}</Chip>)}</Step>
             <Step n={2} label="Dormitórios">{DORMS.map((d) => <Chip key={d} active={qDorms === d} onClick={() => toggle(setQDorms, qDorms, d)}>{d} dorm{d === "1" ? "" : "s"}</Chip>)}</Step>
@@ -100,7 +100,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="bg-graphite text-primary-foreground">
+      <section className="bg-graphite text-background">
         <div className="mx-auto max-w-7xl px-4 py-16 md:py-20">
           <SectionHeading dark eyebrow="Por que a Alpha7" title="Mais clareza para comparar e decidir" description="Você fala com uma imobiliária independente que apresenta alternativas e acompanha o processo de compra." />
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -148,10 +148,10 @@ function Step({ n, label, children }: { n: number; label: string; children: Reac
 
 function Why({ icon, t, d }: { icon: React.ReactNode; t: string; d: string }) {
   return (
-    <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6">
+    <div className="rounded-xl border border-background/15 bg-background/5 p-6">
       <div className="text-gold-light [&_svg]:size-6">{icon}</div>
       <h3 className="mt-5 text-lg font-bold">{t}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-primary-foreground/65">{d}</p>
+      <p className="mt-2 text-sm leading-relaxed text-background/65">{d}</p>
     </div>
   );
 }

@@ -182,8 +182,9 @@ export type Database = {
           created_at: string
           destino: string
           enviado_em: string | null
+          evento_id: string | null
           id: string
-          lead_id: string
+          lead_id: string | null
           payload: Json
           status: string
           tentativas: number
@@ -193,8 +194,9 @@ export type Database = {
           created_at?: string
           destino: string
           enviado_em?: string | null
+          evento_id?: string | null
           id?: string
-          lead_id: string
+          lead_id?: string | null
           payload: Json
           status?: string
           tentativas?: number
@@ -204,14 +206,22 @@ export type Database = {
           created_at?: string
           destino?: string
           enviado_em?: string | null
+          evento_id?: string | null
           id?: string
-          lead_id?: string
+          lead_id?: string | null
           payload?: Json
           status?: string
           tentativas?: number
           ultimo_erro?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "lead_entregas_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: false
+            referencedRelation: "eventos"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "lead_entregas_lead_id_fkey"
             columns: ["lead_id"]

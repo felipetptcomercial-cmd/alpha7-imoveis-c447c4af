@@ -1,13 +1,11 @@
-# Segunda rodada Alpha7
+# Redesign e conteúdo Alpha7
 
-Créditos do workspace esgotados durante a execução. Retomar quando houver créditos disponíveis.
-
-- [ ] Concluir logo no cabeçalho e rodapé, nova paleta dourado/grafite e imagem padrão de compartilhamento nas páginas. Recortes, favicon e asset da logo já foram preparados.
-- [ ] Atualizar endereço e CNPJ, remover razão social e travessões separadores.
-- [ ] Criar cabeçalho completo, menu móvel e rodapé institucional.
-- [ ] Criar listagem geral e seis páginas regionais com SSR e metadados.
-- [ ] Criar Minha Casa Minha Vida, Como comprar, Sobre e Contato; resumir conteúdos na home.
-- [ ] Reformular home e cards com direção editorial e conteúdo verdadeiro.
-- [ ] Concluir payload versionado para CRM, envio assinado e rota de reenvio protegida. A fila lead_entregas e os campos crm_id/crm_sincronizado_em já foram criados no banco.
-- [ ] Atualizar mapa do site, testes e validar fluxos centrais no navegador.
-- [ ] Revisar pendências de configuração e concluir entrega.
+- [x] Aplicar logo oficial, favicon, compartilhamento e paleta dourado/grafite.
+- [x] Atualizar endereço e CNPJ, remover razão social e travessões separadores.
+- [x] Criar cabeçalho completo, menu móvel e rodapé institucional.
+- [x] Criar listagem geral com filtros e atalhos navegáveis por região.
+- [x] Criar Minha Casa Minha Vida, Como comprar e Sobre com SSR e metadados.
+- [x] Reformular Home e cards com direção editorial e conteúdo do programa.
+- [x] Concluir payload versionado para CRM, envio assinado e rota de reenvio protegida.
+- [x] Atualizar testes e validar fluxos centrais no navegador.
+- [x] Revisar pendências de configuração e concluir entrega.

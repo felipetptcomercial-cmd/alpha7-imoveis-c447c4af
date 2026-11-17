@@ -31,12 +31,12 @@ export const Route = createFileRoute("/sobre")({
 function SobrePage() {
   return (
     <>
-      <section className="bg-hero text-primary-foreground">
+      <section className="bg-hero text-background">
         <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">{SITE.creci}</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Uma imobiliária para orientar suas escolhas</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/75">A Alpha7 Imóveis apresenta apartamentos novos de diferentes construtoras e acompanha você na compra, com foco no Minha Casa Minha Vida.</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/75">A Alpha7 Imóveis apresenta apartamentos novos de diferentes construtoras e acompanha você na compra, com foco no Minha Casa Minha Vida.</p>
         </div>
       </section>
 

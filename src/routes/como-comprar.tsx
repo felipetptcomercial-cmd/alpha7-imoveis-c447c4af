@@ -64,12 +64,12 @@ const etapas = [
 function ComoComprarPage() {
   return (
     <>
-      <section className="bg-graphite text-primary-foreground">
+      <section className="bg-graphite text-background">
         <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">Compra acompanhada</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-6 max-w-3xl text-4xl font-extrabold md:text-6xl">Da primeira simulação à entrega das chaves</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/70">Cinco etapas explicadas com clareza para você saber o que acontece, o que precisa preparar e quando pedir orientação.</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/70">Cinco etapas explicadas com clareza para você saber o que acontece, o que precisa preparar e quando pedir orientação.</p>
         </div>
       </section>
 

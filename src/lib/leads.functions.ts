@@ -36,12 +36,13 @@ export const submitLead = createServerFn({ method: "POST" })
     if (dup && dup[0]) return { ok: true as const, codigo_ref: dup[0].codigo_ref, duplicate: true };
 
     const codigo_ref = genRefCode();
-    const { error } = await supabaseAdmin.from("leads").insert({
+    const lead = {
       nome, telefone, email, empreendimento_id: empId, codigo_ref, mensagem: s(data.mensagem, 1000),
       utm_source: s(data.utm_source), utm_medium: s(data.utm_medium), utm_campaign: s(data.utm_campaign),
       fbclid: s(data.fbclid, 500), gclid: s(data.gclid, 500), landing_path: s(data.landing_path, 500),
       referrer: s(data.referrer, 500), aceite_privacidade: true, optin_marketing: !!data.optin_marketing,
-    });
+    };
+    const { data: saved, error } = await supabaseAdmin.from("leads").insert(lead).select("id,created_at").single();
     if (error) { console.error("lead insert", error); return { ok: false as const, error: "Não conseguimos salvar agora.", codigo_ref }; }
 
     let empNome: string | null = null;
@@ -49,14 +50,41 @@ export const submitLead = createServerFn({ method: "POST" })
       const { data: e } = await supabaseAdmin.from("empreendimentos").select("nome").eq("id", empId).maybeSingle();
       empNome = e?.nome ?? null;
     }
-    await notifyOwners({ nome, telefone, empNome, codigo_ref, origem: s(data.utm_source) ?? s(data.landing_path) ?? "direto" });
+
+    // A fila é registrada antes da tentativa de envio. Nenhuma falha do CRM impede o sucesso.
+    try {
+      const { enqueueLeadDelivery } = await import("@/lib/crm.server");
+      await enqueueLeadDelivery({
+        id: saved.id,
+        created_at: saved.created_at,
+        codigo_ref,
+        nome,
+        telefone,
+        email,
+        empreendimento_id: empId,
+        empreendimento_nome: empNome,
+        mensagem: lead.mensagem,
+        optin_marketing: lead.optin_marketing,
+        utm_source: lead.utm_source,
+        utm_medium: lead.utm_medium,
+        utm_campaign: lead.utm_campaign,
+        fbclid: lead.fbclid,
+        gclid: lead.gclid,
+        landing_path: lead.landing_path,
+        referrer: lead.referrer,
+      });
+    } catch (crmError) {
+      console.error("Integração com CRM indisponível", crmError);
+    }
+
+    await notifyOwners({ nome, telefone, empNome, codigo_ref, origem: lead.utm_source ?? lead.landing_path ?? "direto" });
     return { ok: true as const, codigo_ref };
   });
 
 /**
  * Notificação por e-mail para LEAD_NOTIFY_EMAILS.
  * PENDENTE: requer domínio de e-mail verificado no Lovable. Enquanto não houver,
- * apenas registra no log do servidor (o lead já está salvo no banco).
+ * apenas registra no log do servidor. O contato já está salvo no banco.
  */
 async function notifyOwners(p: { nome: string; telefone: string; empNome: string | null; codigo_ref: string; origem: string }) {
   const to = (process.env["LEAD_NOTIFY_EMAILS"] ?? "").split(",").map((x) => x.trim()).filter(Boolean);

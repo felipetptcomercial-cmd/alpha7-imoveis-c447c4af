@@ -40,6 +40,7 @@ export function trackWhatsappClick(empreendimentoId?: string) {
     const body = JSON.stringify({
       tipo: "whatsapp_click", empreendimento_id: empreendimentoId ?? null,
       utm_source: a.utm_source, utm_medium: a.utm_medium, utm_campaign: a.utm_campaign,
+      fbclid: a.fbclid, gclid: a.gclid, referrer: a.referrer,
       landing_path: a.landing_path ?? window.location.pathname,
     });
     const blob = new Blob([body], { type: "application/json" });

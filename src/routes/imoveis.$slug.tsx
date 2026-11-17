@@ -17,9 +17,9 @@ export const Route = createFileRoute("/imoveis/$slug")({
     return r;
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData?.item) return { meta: [{ title: `Empreendimento — ${SITE.name}` }, { name: "robots", content: "noindex" }] };
+    if (!loaderData?.item) return { meta: [{ title: `Empreendimento | ${SITE.name}` }, { name: "robots", content: "noindex" }] };
     const { item: e, origin: o } = loaderData;
-    const title = `${e.nome} — ${e.bairro}, ${e.zona} | ${SITE.name}`;
+    const title = `${e.nome} | ${e.bairro}, ${e.zona} | ${SITE.name}`;
     const desc = `${e.nome} em ${e.bairro} (${e.zona}). ${dormsLabel(e)}${areaLabel(e) ? `, ${areaLabel(e)}` : ""}. ${e.status_obra}. Consulte condições com a Alpha7 pelo WhatsApp.`;
     const url = `${o}/imoveis/${params.slug}`;
     const img = abs(o, e.og_image_url || e.capa_url);
@@ -31,6 +31,7 @@ export const Route = createFileRoute("/imoveis/$slug")({
         { property: "og:description", content: desc },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
         ...(img ? [{ property: "og:image", content: img }, { name: "twitter:image", content: img }] : []),
         ...(e.indisponivel ? [{ name: "robots", content: "noindex" }] : []),
       ],
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/imoveis/$slug")({
     <div className="mx-auto max-w-xl px-4 py-20 text-center">
       <h1 className="text-3xl font-extrabold">Empreendimento não encontrado</h1>
       <p className="mt-2 text-muted-foreground">Veja outras opções disponíveis.</p>
-      <Link to="/" className="mt-6 inline-block font-semibold text-primary underline">Ver empreendimentos</Link>
+      <Link to="/imoveis" className="mt-6 inline-block font-semibold text-gold-dark underline">Ver empreendimentos</Link>
     </div>
   ),
 });
@@ -60,12 +61,12 @@ function Detalhe() {
     <div className="pb-24 md:pb-0">
       {e.indisponivel && (
         <div className="bg-accent text-accent-foreground">
-          <p className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 text-sm font-semibold"><AlertTriangle className="size-4" />Indisponível no momento — veja opções parecidas na região</p>
+          <p className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 text-sm font-semibold"><AlertTriangle className="size-4" />Indisponível no momento | veja opções parecidas na região</p>
         </div>
       )}
       <div className="mx-auto max-w-6xl px-4 pt-6">
         <div className="overflow-hidden rounded-2xl bg-muted">
-          {fotos[idx] && <img src={fotos[idx]} alt={`${e.nome} — imagem ilustrativa`} width={1200} height={630} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />}
+          {fotos[idx] && <img src={fotos[idx]} alt={`${e.nome} | imagem ilustrativa`} width={1200} height={630} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />}
         </div>
         {fotos.length > 1 && (
           <div className="mt-3 flex gap-2 overflow-x-auto">
@@ -94,7 +95,7 @@ function Detalhe() {
             <dl className="mt-4 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
               <Item k="Zona" v={e.zona} />
               <Item k="Bairro" v={e.bairro} />
-              <Item k="Endereço" v={e.endereco ? <>{e.endereco}{mapsUrl && <> · <a href={mapsUrl} target="_blank" rel="noopener" className="font-semibold text-primary underline">Ver no mapa</a></>}</> : "Consulte"} />
+              <Item k="Endereço" v={e.endereco ? <>{e.endereco}{mapsUrl && <> · <a href={mapsUrl} target="_blank" rel="noopener" className="font-semibold text-gold-dark underline">Ver no mapa</a></>}</> : "Consulte"} />
               <Item k="Dormitórios" v={dormsLabel(e) || "Consulte"} />
               <Item k="Metragem" v={areaLabel(e) || "Consulte"} />
               <Item k="Vagas" v={e.vagas || "Consulte"} />
@@ -135,7 +136,7 @@ function Detalhe() {
           <section className="space-y-2 rounded-2xl bg-muted p-5 text-xs text-muted-foreground">
             {e.texto_legal && <p>{e.texto_legal}</p>}
             {e.registro_incorporacao && <p>Registro de incorporação: {e.registro_incorporacao}</p>}
-            <p>Informações de {e.fonte_mes ?? "—"}, sujeitas a disponibilidade.</p>
+            <p>Fonte das informações: {e.fonte_mes ?? "não informada"}. Dados sujeitos a disponibilidade.</p>
           </section>
         </div>
 

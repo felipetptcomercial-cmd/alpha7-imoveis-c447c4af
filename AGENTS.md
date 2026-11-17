@@ -33,3 +33,4 @@ use the editor.
 - Site-wide settings (WhatsApp number, CRECI, legal placeholders, logo) live only in src/config/site.ts — single place to edit.
 - Public listing reads use a publishable-key client inside server functions (src/lib/imoveis.functions.ts); leads/eventos are written only with the admin client inside server code — those tables have no anon/authenticated policies.
 - WhatsApp click tracking goes through the /api/public/track server route via sendBeacon so navigation is never blocked.
+- Server-side CRM delivery logic lives in src/lib/crm.server.ts and uses Web Crypto HMAC helpers; keep the admin client out of client-reachable imports.

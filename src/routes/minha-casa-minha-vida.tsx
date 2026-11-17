@@ -39,12 +39,12 @@ const documentos = [
 function McmvPage() {
   return (
     <>
-      <section className="bg-hero text-primary-foreground">
+      <section className="bg-hero text-background">
         <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Programa habitacional</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight md:text-6xl">Minha Casa Minha Vida explicado para a sua realidade</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/75">Entenda as faixas de renda, os documentos e as possibilidades de uso do FGTS. A Alpha7 orienta você sem prometer aprovação.</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-background/75">Entenda as faixas de renda, os documentos e as possibilidades de uso do FGTS. A Alpha7 orienta você sem prometer aprovação.</p>
           <WhatsAppLink className="mt-8" extra="Quero entender meu enquadramento no Minha Casa Minha Vida.">Conversar sobre meu enquadramento</WhatsAppLink>
         </div>
       </section>
@@ -55,7 +55,7 @@ function McmvPage() {
         <div className="mt-6"><McmvDisclaimer /></div>
       </section>
 
-      <section className="bg-graphite text-primary-foreground">
+      <section className="bg-graphite text-background">
         <div className="mx-auto max-w-7xl px-4 py-16 md:py-20">
           <SectionHeading dark eyebrow="Quem pode participar" title="Alguns critérios são avaliados em conjunto" description="A análise considera a sua situação cadastral, a renda familiar e as regras oficiais vigentes." />
           <div className="mt-9 grid gap-4 md:grid-cols-3">
@@ -103,7 +103,7 @@ function McmvPage() {
 }
 
 function InfoDark({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
-  return <article className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6"><div className="text-gold-light [&_svg]:size-6">{icon}</div><h3 className="mt-5 text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-primary-foreground/65">{text}</p></article>;
+  return <article className="rounded-xl border border-background/15 bg-background/5 p-6"><div className="text-gold-light [&_svg]:size-6">{icon}</div><h3 className="mt-5 text-xl font-bold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-background/65">{text}</p></article>;
 }
 
 function Resource({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {

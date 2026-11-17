@@ -23,7 +23,7 @@ export function Logo({ footer = false }: { footer?: boolean }) {
 function ContactStrip() {
   const message = waMessage({});
   return (
-    <div className="bg-graphite text-primary-foreground">
+    <div className="bg-graphite text-background">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 py-2 text-[11px] font-medium md:justify-between md:text-xs">
         <div className="flex items-center gap-4">
           <a href={waLink(message)} target="_blank" rel="noopener" onClick={() => trackWhatsappClick()} className="inline-flex items-center gap-1.5 hover:text-gold-light" aria-label={`WhatsApp ${SITE.whatsappDisplay}`}>
@@ -33,7 +33,7 @@ function ContactStrip() {
         </div>
         <div className="flex items-center gap-4">
           <Link to="/minha-casa-minha-vida" className="text-gold-light hover:underline">Minha Casa Minha Vida</Link>
-          <span className="text-primary-foreground/70">{SITE.creci}</span>
+          <span className="text-background/70">{SITE.creci}</span>
         </div>
       </div>
     </div>
@@ -81,34 +81,34 @@ export function Footer() {
   return (
     <footer className="bg-graphite pb-28 pt-14 text-primary-foreground md:pb-8">
       <div className="mx-auto max-w-7xl px-4">
-        <div className="grid gap-10 border-b border-primary-foreground/15 pb-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 border-b border-background/15 pb-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo footer />
             <p className="mt-3 text-sm font-semibold text-gold-light">{SITE.creci}</p>
-            <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">{SITE.endereco}<br />CNPJ: {SITE.cnpj}</p>
+            <p className="mt-4 text-sm leading-relaxed text-background/70">{SITE.endereco}<br />CNPJ: {SITE.cnpj}</p>
             <a href={SITE.instagram} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-light"><Instagram className="size-4" />@alpha7.imoveis</a>
           </div>
           <div>
             <p className="text-sm font-bold text-gold-light">Navegue</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
+            <ul className="mt-4 space-y-2.5 text-sm text-background/75">
               {MENU.map((item) => <li key={item.to}><Link to={item.to} className="hover:text-gold-light">{item.label}</Link></li>)}
               <li><Link to="/privacidade" className="hover:text-gold-light">Política de Privacidade</Link></li>
             </ul>
           </div>
           <div>
             <p className="text-sm font-bold text-gold-light">Regiões de atendimento</p>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm text-primary-foreground/75">
+            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm text-background/75">
               {ZONAS.map((zona) => <li key={zona}><Link to="/imoveis" search={{ zona }} className="hover:text-gold-light">{zona}</Link></li>)}
             </ul>
           </div>
           <div>
             <p className="text-sm font-bold text-gold-light">Atendimento sem custo</p>
-            <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">Compare apartamentos novos e receba orientação sobre o Minha Casa Minha Vida.</p>
+            <p className="mt-4 text-sm leading-relaxed text-background/70">Compare apartamentos novos e receba orientação sobre o Minha Casa Minha Vida.</p>
             <WhatsAppLink size="lg" className="mt-5 w-full">Falar com um consultor</WhatsAppLink>
           </div>
         </div>
         <div className="py-7"><IndependentNotice dark /></div>
-        <p className="border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/50">© {new Date().getFullYear()} {SITE.name} | {SITE.creci} | CNPJ: {SITE.cnpj}</p>
+        <p className="border-t border-background/15 pt-6 text-xs text-background/50">© {new Date().getFullYear()} {SITE.name} | {SITE.creci} | CNPJ: {SITE.cnpj}</p>
       </div>
     </footer>
   );
