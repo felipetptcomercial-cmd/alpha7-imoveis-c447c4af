@@ -1,33 +1,11 @@
 /*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Tailwind v4 entry. Fontes remotas são carregadas no head da rota raiz.
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -63,6 +41,9 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-primary-deep: var(--primary-deep);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-graphite: var(--graphite);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-success: var(--success);
@@ -80,45 +61,48 @@
 }
 
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.22 0.04 260);
+  --radius: 0.75rem;
+  --background: oklch(0.9768 0.0086 84.57);
+  --foreground: oklch(0.1928 0.0051 67.52);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 260);
+  --card-foreground: oklch(0.1928 0.0051 67.52);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 260);
-  --primary: oklch(0.28 0.08 262);
-  --primary-foreground: oklch(0.98 0.01 85);
-  --primary-deep: oklch(0.2 0.06 262);
-  --secondary: oklch(0.95 0.015 255);
-  --secondary-foreground: oklch(0.28 0.08 262);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.48 0.03 260);
-  --accent: oklch(0.8 0.15 75);
-  --accent-foreground: oklch(0.22 0.05 260);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.012 255);
-  --input: oklch(0.88 0.015 255);
-  --ring: oklch(0.8 0.15 75);
-  --whatsapp: oklch(0.62 0.16 150);
-  --whatsapp-foreground: oklch(0.99 0 0);
-  --success: oklch(0.6 0.14 150);
-  --gradient-hero: linear-gradient(160deg, oklch(0.2 0.06 262) 0%, oklch(0.3 0.09 258) 60%, oklch(0.36 0.09 245) 100%);
-  --shadow-card: 0 10px 30px -14px color-mix(in oklab, var(--primary) 35%, transparent);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.1928 0.0051 67.52);
+  --primary: oklch(0.7024 0.1369 83.12);
+  --primary-foreground: oklch(0.1928 0.0051 67.52);
+  --primary-deep: oklch(0.1551 0.0027 67.63);
+  --gold-light: oklch(0.8199 0.1315 86.76);
+  --gold-dark: oklch(0.5187 0.1024 75.77);
+  --graphite: oklch(0.1928 0.0051 67.52);
+  --secondary: oklch(0.935 0.025 84);
+  --secondary-foreground: oklch(0.36 0.07 75);
+  --muted: oklch(0.945 0.014 84);
+  --muted-foreground: oklch(0.45 0.018 70);
+  --accent: oklch(0.8199 0.1315 86.76);
+  --accent-foreground: oklch(0.1928 0.0051 67.52);
+  --destructive: oklch(0.5 0.19 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.875 0.025 82);
+  --input: oklch(0.84 0.028 82);
+  --ring: oklch(0.5187 0.1024 75.77);
+  --whatsapp: oklch(0.761 0.2015 149.74);
+  --whatsapp-foreground: oklch(0.1928 0.0051 67.52);
+  --success: oklch(0.52 0.13 150);
+  --gradient-hero: linear-gradient(145deg, oklch(0.1928 0.0051 67.52) 0%, oklch(0.1551 0.0027 67.63) 72%, oklch(0.12 0.002 67) 100%);
+  --shadow-card: 0 16px 40px -24px color-mix(in oklab, var(--graphite) 32%, transparent);
+  --chart-1: oklch(0.7024 0.1369 83.12);
+  --chart-2: oklch(0.5187 0.1024 75.77);
+  --chart-3: oklch(0.42 0.025 65);
+  --chart-4: oklch(0.8199 0.1315 86.76);
+  --chart-5: oklch(0.62 0.06 55);
+  --sidebar: oklch(0.9768 0.0086 84.57);
+  --sidebar-foreground: oklch(0.1928 0.0051 67.52);
+  --sidebar-primary: oklch(0.7024 0.1369 83.12);
+  --sidebar-primary-foreground: oklch(0.1928 0.0051 67.52);
+  --sidebar-accent: oklch(0.935 0.025 84);
+  --sidebar-accent-foreground: oklch(0.36 0.07 75);
+  --sidebar-border: oklch(0.875 0.025 82);
+  --sidebar-ring: oklch(0.5187 0.1024 75.77);
 }
 
 @layer base {
@@ -126,17 +110,38 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
   }
 }
 
-@layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+@utility bg-hero {
+  background-image: var(--gradient-hero);
 }
 
-@utility bg-hero { background-image: var(--gradient-hero); }
-@utility shadow-card { box-shadow: var(--shadow-card); }
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility gold-rule {
+  width: 3rem;
+  height: 2px;
+  background: var(--color-primary);
+}
