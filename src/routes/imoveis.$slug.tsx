@@ -1,7 +1,7 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { AlertTriangle, ArrowLeft, MapPin } from "lucide-react";
-import { getEmpreendimento } from "@/lib/imoveis.functions";
+import { loadPublicEmpreendimento } from "@/lib/public-loaders";
 import { ImovelCard, StatusBadge, dormsLabel, areaLabel } from "@/components/site/ImovelCard";
 import { LeadForm } from "@/components/site/LeadForm";
 import { SITE } from "@/config/site";
@@ -13,8 +13,8 @@ const formatDate = (date: string) => new Date(date + "T12:00:00").toLocaleDateSt
 
 export const Route = createFileRoute("/imoveis/$slug")({
   loader: async ({ params }) => {
-    const result = await getEmpreendimento({ data: { slug: params.slug } });
-    if (!result.item) throw notFound();
+    const result = await loadPublicEmpreendimento(params.slug);
+    if (!result.loadError && !result.item) throw notFound();
     return result;
   },
   head: ({ loaderData, params }) => {
@@ -50,8 +50,9 @@ export const Route = createFileRoute("/imoveis/$slug")({
 });
 
 function Detalhe() {
-  const { item, similares, opcoes } = Route.useLoaderData();
+  const { item, similares, opcoes, loadError } = Route.useLoaderData();
   const [index, setIndex] = useState(0);
+  if (loadError) return <DetailLoadError />;
   if (!item) return null;
   const photos = [item.capa_url, ...item.galeria].filter((value, position, all): value is string => !!value && all.indexOf(value) === position);
   const current = { id: item.id, nome: item.nome };
@@ -153,6 +154,22 @@ function Detalhe() {
         <a href="#atendimento" className={cn(buttonVariants({ size: "lg" }), "w-full")}>Quero atendimento</a>
       </div>
     </div>
+  );
+}
+
+function DetailLoadError() {
+  const router = useRouter();
+  return (
+    <section className="site-container py-16 md:py-24">
+      <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Catálogo Alpha7</p>
+      <div className="gold-rule mt-4" />
+      <h1 className="mt-6 max-w-2xl text-4xl font-bold">Não foi possível carregar este empreendimento</h1>
+      <p className="mt-4 max-w-xl leading-7 text-muted-foreground">Houve uma falha temporária de conexão. Tente novamente ou volte à lista para continuar navegando.</p>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <button type="button" onClick={() => { void router.invalidate(); }} className={cn(buttonVariants({ size: "lg" }))}>Tentar novamente</button>
+        <Link to="/imoveis" className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>Ver empreendimentos</Link>
+      </div>
+    </section>
   );
 }
 

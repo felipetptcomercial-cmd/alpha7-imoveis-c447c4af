@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeDollarSign, Check, FileText, Landmark, PiggyBank, WalletCards } from "lucide-react";
-import { getOrigin } from "@/lib/imoveis.functions";
+import { loadPublicOrigin } from "@/lib/public-loaders";
 import { FaixasResumo, McmvDisclaimer, SectionHeading } from "@/components/site/Content";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/config/site";
 
 export const Route = createFileRoute("/minha-casa-minha-vida")({
-  loader: () => getOrigin(),
+  loader: () => loadPublicOrigin(),
   head: ({ loaderData: o = "" }) => {
     const title = `Minha Casa Minha Vida em São Paulo | ${SITE.name}`;
     const description = "Entenda faixas de renda, documentos, subsídio, FGTS e financiamento Caixa. Orientação Alpha7, sujeita a análise de crédito e enquadramento.";

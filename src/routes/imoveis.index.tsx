@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, FilterX } from "lucide-react";
-import { listEmpreendimentos } from "@/lib/imoveis.functions";
+import { loadPublicCatalog } from "@/lib/public-loaders";
 import { ImovelCard } from "@/components/site/ImovelCard";
 import { EmpreendimentoFilters } from "@/components/site/EmpreendimentoFilters";
+import { CatalogLoadNotice } from "@/components/site/CatalogLoadNotice";
 import { DORMS, STATUS_OBRA, ZONAS, filterEmpreendimentos, type CatalogFilters, type Dorm, type StatusObra, type Zona } from "@/lib/catalog-filters";
 import { SectionHeading } from "@/components/site/Content";
 import { SITE } from "@/config/site";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/imoveis/")({
     if (STATUS_OBRA.includes(input["status"] as StatusObra)) result.status = input["status"] as StatusObra;
     return result;
   },
-  loader: () => listEmpreendimentos(),
+  loader: () => loadPublicCatalog(),
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? "";
     const title = `Apartamentos novos em São Paulo | ${SITE.name}`;
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/imoveis/")({
 });
 
 function ImoveisPage() {
-  const { items } = Route.useLoaderData();
+  const { items, loadError } = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const filtered = filterEmpreendimentos(items, search);
@@ -67,6 +68,7 @@ function ImoveisPage() {
             {hasFilters && <Link to="/imoveis" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-dark hover:underline"><FilterX className="size-4" />Limpar filtros</Link>}
           </div>
         </div>
+        {loadError && <div className="mt-8"><CatalogLoadNotice /></div>}
         <div className="mt-8">
           <EmpreendimentoFilters filters={search} onChange={(filters) => navigate({ to: "/imoveis", search: filters })} />
         </div>
@@ -77,7 +79,7 @@ function ImoveisPage() {
         <div className="mt-7 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((empreendimento) => <ImovelCard key={empreendimento.id} e={empreendimento} />)}
         </div>
-        {!filtered.length && (
+        {!loadError && !filtered.length && (
           <div className="mt-8 rounded-xl border border-border bg-card p-8">
             <h3 className="text-xl font-bold">Nenhuma opção com esses filtros</h3>
             <p className="mt-2 text-muted-foreground">Conte o que você procura para receber outras alternativas no atendimento.</p>

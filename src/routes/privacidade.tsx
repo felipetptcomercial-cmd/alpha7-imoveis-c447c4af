@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE } from "@/config/site";
-import { getOrigin } from "@/lib/imoveis.functions";
+import { loadPublicOrigin } from "@/lib/public-loaders";
 
 export const Route = createFileRoute("/privacidade")({
-  loader: () => getOrigin(),
+  loader: () => loadPublicOrigin(),
   head: ({ loaderData: origin = "" }) => {
     const title = `Política de Privacidade | ${SITE.name}`;
     const description = "Como a Alpha7 Imóveis coleta, usa e protege seus dados pessoais, conforme a LGPD.";

@@ -1,6 +1,5 @@
-# Ajustes pontuais Alpha7
+# Correção de estabilidade Alpha7
 
-- [x] Readicionar filtro de zona na Home e em /imoveis, sem textos de cobertura regional.
-- [x] Adicionar o telefone fixo com link tel: em Contato e no bloco Escritório do rodapé.
-- [x] Criar Nossa gerência na página Sobre com as fotos e informações de William e Celeidy.
-- [x] Atualizar testes, validar páginas e fluxo de contato, revisar restrições e salvar a versão.
+- [x] Reproduzir a tela em branco e identificar a chamada ao servidor que falha.
+- [x] Corrigir a origem e impedir que falha de rede derrube toda a página.
+- [x] Testar navegação, SSR e fluxo de contato, revisar compilação e salvar a correção.

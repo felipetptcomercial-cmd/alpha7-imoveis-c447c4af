@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Building2, Handshake, MapPin, ShieldCheck } from "lucide-react";
-import { getOrigin } from "@/lib/imoveis.functions";
+import { loadPublicOrigin } from "@/lib/public-loaders";
 import { IndependentNotice, SectionHeading } from "@/components/site/Content";
 import { OfficeMap, OfficeMapsLink } from "@/components/site/MapEmbed";
 import { SITE } from "@/config/site";
@@ -38,7 +38,7 @@ const GERENCIA = [
 ] as const;
 
 export const Route = createFileRoute("/sobre")({
-  loader: () => getOrigin(),
+  loader: () => loadPublicOrigin(),
   head: ({ loaderData: origin = "" }) => {
     const title = `Sobre a ${SITE.name} | ${SITE.creci}`;
     const description = "Conheça a Alpha7 Imóveis, imobiliária independente especializada em apartamentos novos e Minha Casa Minha Vida em São Paulo.";

@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactSection } from "@/components/site/ContactSection";
-import { listEmpreendimentos } from "@/lib/imoveis.functions";
+import { CatalogLoadNotice } from "@/components/site/CatalogLoadNotice";
+import { loadPublicCatalog } from "@/lib/public-loaders";
 import { SITE } from "@/config/site";
 
 export const Route = createFileRoute("/contato")({
-  loader: () => listEmpreendimentos(),
+  loader: () => loadPublicCatalog(),
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? "";
     const title = `Contato e atendimento | ${SITE.name}`;
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/contato")({
 });
 
 function ContatoPage() {
-  const { items } = Route.useLoaderData();
+  const { items, loadError } = Route.useLoaderData();
   return (
     <>
       <section className="bg-graphite text-background">
@@ -39,6 +40,7 @@ function ContatoPage() {
           <p className="mt-5 max-w-2xl text-lg leading-8 text-background/70">Envie seus dados e suas preferências. Um consultor vai retornar com orientação sobre opções, programa e próximos passos.</p>
         </div>
       </section>
+      {loadError && <div className="site-container pt-8"><CatalogLoadNotice /></div>}
       <ContactSection empreendimentos={items} />
     </>
   );
