@@ -5,7 +5,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const origin = new URL(request.url).origin;
+        const origin = "https://alpha7-imoveis.lovable.app";
         const data = await listSlugs();
         const urls = [
           "/",
