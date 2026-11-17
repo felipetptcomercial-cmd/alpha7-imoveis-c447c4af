@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Instagram, MapPin, Menu, X } from "lucide-react";
+import { ArrowUpRight, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SITE } from "@/config/site";
 import { IndependentNotice } from "./Content";
@@ -94,6 +94,7 @@ export function Footer() {
           <div className="lg:col-span-3">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-light">Escritório</p>
             <p className="mt-5 text-sm leading-7 text-background/70">Atendimento presencial e online<br />{SITE.endereco}</p>
+            <a href={SITE.telefoneHref} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-background/80 hover:text-gold-light"><Phone className="size-4 text-gold-light" />{SITE.telefone}</a>
             <p className="mt-4 text-sm text-background/60">CNPJ: {SITE.cnpj}</p>
             <a href={SITE.instagram} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:text-gold-light"><Instagram className="size-4" />@alpha7.imoveis</a>
           </div>

@@ -5,6 +5,8 @@ export const SITE = {
   name: "Alpha7 Imóveis",
   creci: "CRECI 046346-J",
   instagram: "https://www.instagram.com/alpha7.imoveis",
+  telefone: "+55 11 5197-9944",
+  telefoneHref: "tel:+551151979944",
   cnpj: "55.087.757/0001-56",
   endereco: "Rua Antônio Moura Andrade, 46, São Paulo/SP",
   logoUrl: logoAsset.url,

@@ -4,9 +4,6 @@ import { MCMV_AVISO, MCMV_FAIXAS } from "@/config/mcmv";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
-export const DORMS = ["1", "2", "3+"] as const;
-export const STATUS_OBRA = ["Lançamento", "Em obras", "Pronto para morar"] as const;
-
 export function SectionHeading({ eyebrow, title, description, dark = false }: { eyebrow?: string; title: string; description?: string; dark?: boolean }) {
   return (
     <div className="max-w-2xl">

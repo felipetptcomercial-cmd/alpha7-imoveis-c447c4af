@@ -4,8 +4,38 @@ import { getOrigin } from "@/lib/imoveis.functions";
 import { IndependentNotice, SectionHeading } from "@/components/site/Content";
 import { OfficeMap, OfficeMapsLink } from "@/components/site/MapEmbed";
 import { SITE } from "@/config/site";
+import williamAsset from "@/assets/gerencia-william.webp.asset.json";
+import celeidyAsset from "@/assets/gerencia-celeidy.webp.asset.json";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+const GERENCIA = [
+  {
+    nome: "William",
+    foto: williamAsset.url,
+    largura: 358,
+    altura: 860,
+    topicos: [
+      "Há 8 anos iniciou no mercado imobiliário",
+      "Atuou como corretor e coordenador de vendas",
+      "3 anos como gerente",
+    ],
+    frase: "Tudo na vida é sobre propósito, evolução e coragem para recomeçar. E eu sou prova de que é possível!",
+  },
+  {
+    nome: "Celeidy",
+    foto: celeidyAsset.url,
+    largura: 363,
+    altura: 890,
+    topicos: [
+      "9 anos de experiência na corretagem imobiliária",
+      "Gerente de vendas especialista no segmento econômico",
+      "4 anos como corretora campeã de vendas",
+      "5 anos como gerente campeã de vendas",
+    ],
+    frase: "Acredito que resultados consistentes são construídos com muito trabalho, disciplina, fé e atitude todos os dias!",
+  },
+] as const;
 
 export const Route = createFileRoute("/sobre")({
   loader: () => getOrigin(),
@@ -56,6 +86,31 @@ function SobrePage() {
           <Value icon={<Handshake />} title="Atendimento sem custo" text="Você não paga pela orientação da Alpha7 na compra." />
           <Value icon={<Building2 />} title="Várias construtoras" text="Alternativas para comparar localização, planta e estágio da obra." />
           <Value icon={<BadgeCheck />} title="Processo acompanhado" text="Orientação da simulação à entrega das chaves." />
+        </div>
+      </section>
+
+      <section className="site-container py-16 md:py-24">
+        <SectionHeading eyebrow="Nossa gerência" title="Experiência que acompanha cada escolha" description="Conheça os gerentes da Alpha7 e a experiência que eles levam ao atendimento de cada comprador." />
+        <div className="mt-10 grid items-stretch gap-7 lg:grid-cols-2">
+          {GERENCIA.map((pessoa) => (
+            <article key={pessoa.nome} className="grid h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[0.85fr_1.15fr]">
+              <div className="overflow-hidden bg-secondary">
+                <img src={pessoa.foto} alt={`${pessoa.nome}, gerência da Alpha7 Imóveis`} width={pessoa.largura} height={pessoa.altura} loading="lazy" decoding="async" className="aspect-[3/5] w-full object-cover object-top sm:aspect-auto sm:h-full sm:min-h-[34rem]" />
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Gerência Alpha7</p>
+                <h3 className="mt-3 text-3xl font-bold">{pessoa.nome}</h3>
+                <ul className="mt-6 space-y-3">
+                  {pessoa.topicos.map((topico) => (
+                    <li key={topico} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"><span aria-hidden="true" className="mt-[0.65rem] size-1.5 shrink-0 rounded-full bg-gold" />{topico}</li>
+                  ))}
+                </ul>
+                <div className="mt-7 flex flex-1 items-end">
+                  <blockquote className="border-l-2 border-gold pl-5 font-display text-lg leading-7 text-foreground">“{pessoa.frase}”</blockquote>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

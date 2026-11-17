@@ -1,7 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, FileCheck2, Handshake, KeyRound, MessageSquareText, Scale, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, BadgeCheck, FileCheck2, FilterX, Handshake, KeyRound, MessageSquareText, Scale, ShieldCheck } from "lucide-react";
 import { listEmpreendimentos } from "@/lib/imoveis.functions";
 import { ImovelCard } from "@/components/site/ImovelCard";
+import { EmpreendimentoFilters } from "@/components/site/EmpreendimentoFilters";
+import { filterEmpreendimentos, type CatalogFilters } from "@/lib/catalog-filters";
 import { ContactSection } from "@/components/site/ContactSection";
 import { McmvCards, McmvDisclaimer, McmvLink, SectionHeading } from "@/components/site/Content";
 import { SITE } from "@/config/site";
@@ -33,6 +36,9 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { items } = Route.useLoaderData();
+  const [filters, setFilters] = useState<CatalogFilters>({});
+  const filtered = filterEmpreendimentos(items, filters);
+  const hasFilters = Boolean(filters.zona || filters.dorms || filters.status);
 
   return (
     <>
@@ -79,10 +85,17 @@ function Index() {
             <SectionHeading eyebrow="Apartamentos novos" title="Empreendimentos para comparar" description="Conheça plantas, bairros e estágios de obra. Depois, conte para um consultor o que mais combina com você." />
             <Link to="/imoveis" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "shrink-0")}>Ver todos os imóveis<ArrowRight /></Link>
           </div>
-          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.slice(0, 6).map((empreendimento) => <ImovelCard key={empreendimento.id} e={empreendimento} />)}
+          <div className="mt-10">
+            <EmpreendimentoFilters filters={filters} onChange={setFilters} />
+            <div className="mt-4 flex min-h-6 items-center justify-between gap-4">
+              <p aria-live="polite" className="text-sm font-semibold text-gold-dark">{filtered.length} {filtered.length === 1 ? "empreendimento" : "empreendimentos"}</p>
+              {hasFilters && <button type="button" onClick={() => setFilters({})} className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-dark hover:underline"><FilterX className="size-4" />Limpar filtros</button>}
+            </div>
           </div>
-          {!items.length && <div className="mt-10 border border-border bg-background p-7"><p className="font-semibold">Nenhum empreendimento disponível neste momento.</p><p className="mt-2 text-muted-foreground">Deixe seu contato para receber orientação sobre as próximas opções.</p></div>}
+          <div className="mt-7 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.slice(0, 6).map((empreendimento) => <ImovelCard key={empreendimento.id} e={empreendimento} />)}
+          </div>
+          {!filtered.length && <div className="mt-10 border border-border bg-background p-7"><p className="font-semibold">{items.length ? "Nenhuma opção com esses filtros." : "Nenhum empreendimento disponível neste momento."}</p><p className="mt-2 text-muted-foreground">Deixe seu contato para receber orientação sobre outras opções.</p></div>}
         </div>
       </section>
 

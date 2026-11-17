@@ -1,4 +1,4 @@
-import { Instagram, MapPin } from "lucide-react";
+import { Instagram, MapPin, Phone } from "lucide-react";
 import { SITE } from "@/config/site";
 import type { EmpreendimentoOption } from "@/lib/imoveis.functions";
 import { LeadForm } from "./LeadForm";
@@ -16,6 +16,10 @@ export function ContactSection({ empreendimentos }: { empreendimentos: Empreendi
               <p className="font-bold">Atendimento presencial e online</p>
               <p className="mt-1 flex items-start gap-2 leading-6 text-muted-foreground"><MapPin className="mt-1 size-4 shrink-0 text-gold-dark" />{SITE.endereco}</p>
               <OfficeMapsLink className="mt-2 text-[0.8rem] font-semibold" />
+            </div>
+            <div>
+              <p className="font-bold">Telefone comercial</p>
+              <a href={SITE.telefoneHref} className="mt-1 inline-flex items-center gap-2 text-muted-foreground hover:text-gold-dark"><Phone className="size-4 text-gold-dark" />{SITE.telefone}</a>
             </div>
             <div>
               <p className="font-bold">Instagram</p>
