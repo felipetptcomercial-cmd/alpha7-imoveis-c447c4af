@@ -52,10 +52,7 @@ function McmvPage() {
       </section>
 
       <section className="site-container py-16 md:py-20">
-        <div className="flex min-w-0 flex-col items-start gap-5 sm:flex-row sm:items-start">
-          <SeloMcmv heightClass="h-16 md:h-20" className="sm:mt-1" />
-          <div className="min-w-0"><SectionHeading eyebrow="Faixas de referência" title="O enquadramento começa pela renda familiar" description="A composição da renda e as regras da operação influenciam o enquadramento. Estes valores são referências gerais do programa, não exigências de um empreendimento específico." /></div>
-        </div>
+        <SectionHeading eyebrow="Faixas de referência" title="O enquadramento começa pela renda familiar" description="A composição da renda e as regras da operação influenciam o enquadramento. Estes valores são referências gerais do programa, não exigências de um empreendimento específico." />
         <div className="mt-9"><FaixasResumo /></div>
         <div className="mt-6"><McmvDisclaimer /></div>
       </section>
