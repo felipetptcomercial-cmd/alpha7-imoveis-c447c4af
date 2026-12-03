@@ -112,8 +112,8 @@ function Index() {
         <ol className="space-y-0 lg:col-span-7">
           {[
             { icon: MessageSquareText, title: "Conversa inicial", text: "Você conta seu objetivo, suas preferências e o momento da compra." },
-            { icon: Scale, title: "Comparação orientada", text: "Apresentamos opções e explicamos programa, documentos e condições." },
-            { icon: KeyRound, title: "Acompanhamento até as chaves", text: "Você recebe orientação na reserva, no contrato e no financiamento." },
+            { icon: Scale, title: "Comparação orientada", text: "Apresentamos opções e explicamos sobre o processo da compra com orientações de documentação necessário e condições." },
+            { icon: KeyRound, title: "Acompanhamento até as chaves", text: "Você recebe orientação desde o início da compra até o recebimento das chaves." },
           ].map(({ icon: Icon, title, text }, index) => (
             <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-5 border-t border-border py-6 first:border-t-0 first:pt-0 md:grid-cols-[3rem_2rem_1fr]">
               <span className="font-display text-xl font-bold text-gold-dark">0{index + 1}</span>
@@ -126,11 +126,11 @@ function Index() {
 
       <section className="bg-graphite text-background">
         <div className="site-container py-16 md:py-24">
-          <SectionHeading dark eyebrow="Por que a Alpha7" title="Clareza para comparar. Presença para decidir." description="Você fala com uma imobiliária independente que apresenta alternativas e acompanha todo o processo de compra." />
+          <SectionHeading dark eyebrow="Por que a Alpha7" title={"Liberdade para escolher.\nSegurança para conquistar."} description="Você fala com uma imobiliária independente que apresenta alternativas e acompanha todo o processo de sua compra." />
           <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-background/15 bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
-            <Why icon={<Handshake />} title="Mesmas condições" text="Você compra pelas condições oferecidas pela incorporadora, sem custo pelo nosso atendimento." />
-            <Why icon={<Scale />} title="Opções para comparar" text="Alternativas de diferentes construtoras para avaliar localização, planta e estágio da obra." />
-            <Why icon={<FileCheck2 />} title="Documentos organizados" text="Orientação para simulação, reserva, contrato e financiamento, sem promessa de aprovação." />
+            <Why icon={<Handshake />} title={"Transparência em cada negociação "} text="As mesmas condições oferecidas pelas incorporadoras, com orientação profissional e acompanhamento personalizado durante sua compra." />
+            <Why icon={<Scale />} title="Opções para comparar" text="Alternativas de diferentes construtoras para avaliar localização, planta, estágio da obra, preço e condição." />
+            <Why icon={<FileCheck2 />} title="Acessória documental completa" text="Orientação documental, suporte nas propostas e acompanhamento do financiamento até a conclusão da compra." />
             <Why icon={<ShieldCheck />} title={SITE.creci} text="Imobiliária registrada no Conselho Regional de Corretores de Imóveis." />
           </div>
         </div>

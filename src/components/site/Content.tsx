@@ -39,7 +39,7 @@ export function SectionHeading({ eyebrow, title, description, dark = false }: { 
     <div className="max-w-2xl">
       {eyebrow && <p className={cn("text-[0.7rem] font-bold uppercase tracking-[0.2em]", dark ? "text-gold-light" : "text-gold-dark")}>{eyebrow}</p>}
       <div className="gold-rule mt-4" />
-      <h2 className={cn("mt-5 text-3xl font-bold leading-[1.12] md:text-[2.5rem]", dark && "text-background")}>{title}</h2>
+      <h2 className={cn("mt-5 whitespace-pre-line text-3xl font-bold leading-[1.12] md:text-[2.5rem]", dark && "text-background")}>{title}</h2>
       {description && <p className={cn("mt-4 text-base leading-7 text-muted-foreground md:text-lg", dark && "text-background/70")}>{description}</p>}
     </div>
   );

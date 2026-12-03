@@ -10,7 +10,7 @@ export function ContactSection({ empreendimentos }: { empreendimentos: Empreendi
     <section id="contato" className="scroll-mt-24 border-t border-border bg-card">
       <div className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <SectionHeading eyebrow="Contato" title="Vamos conversar sobre o seu próximo apartamento" description="Preencha o formulário e um consultor vai retornar. Você também pode conhecer nosso escritório ou ser atendido online." />
+          <SectionHeading eyebrow="Contato" title="Vamos conversar sobre o seu imóvel?" description="Preencha o formulário e um consultor vai te retornar. Você também pode conhecer nosso escritório ou ser atendido online." />
           <div className="mt-8 space-y-5 border-l border-gold/60 pl-5 text-sm">
             <div>
               <p className="font-bold">Atendimento presencial e online</p>
