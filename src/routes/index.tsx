@@ -48,8 +48,8 @@ function Index() {
           <div className="min-w-0 lg:col-span-6">
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-gold-light">Minha Casa Minha Vida | São Paulo</p>
             <div className="gold-rule mt-5" />
-            <h1 className="mt-6 max-w-2xl text-[2.65rem] font-bold leading-[1.04] md:text-6xl">Seu apartamento novo começa com uma escolha bem orientada.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-background/70">Compare apartamentos novos e entenda o Minha Casa Minha Vida com atendimento próximo, independente e sem custo.</p>
+            <h1 className="mt-6 max-w-2xl text-[2.65rem] font-bold leading-[1.04] md:text-6xl">Seu imóvel começa com uma escolha bem orientada.</h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-background/70">Seu sonho tem um endereço. Sua conquista tem um nome: Alpha 7 Imóveis.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#contato" className={cn(buttonVariants({ size: "xl" }), "border border-gold/50")}>Quero atendimento<ArrowRight /></a>
               <Link to="/imoveis" className={cn(buttonVariants({ variant: "accent", size: "xl" }))}>Ver empreendimentos</Link>
