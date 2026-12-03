@@ -75,7 +75,7 @@ function Index() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="flex min-w-0 flex-col items-start gap-6 sm:flex-row sm:items-start lg:col-span-7">
             <SeloMcmv heightClass="h-16 md:h-[5.25rem]" className="sm:mt-1" />
-            <div className="min-w-0"><SectionHeading eyebrow="Minha Casa Minha Vida" title="Orientação para transformar possibilidade em plano" description="Entenda faixas, documentos, FGTS e financiamento antes de escolher. O enquadramento depende das regras vigentes e da análise de crédito." /></div>
+            <div className="min-w-0"><SectionHeading eyebrow="Minha Casa Minha Vida" title="Orientação para transformar possibilidade em conquista" description="Entenda faixas, documentos, FGTS e financiamento antes de escolher. O enquadramento depende das regras vigentes e da análise de crédito." /></div>
           </div>
           <div className="lg:col-span-5 lg:justify-self-end"><McmvLink /></div>
         </div>
