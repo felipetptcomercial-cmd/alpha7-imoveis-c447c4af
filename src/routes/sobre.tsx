@@ -81,8 +81,8 @@ function SobrePage() {
         <div className="mt-10 grid max-w-2xl items-stretch gap-7">
           {GERENCIA.map((pessoa) => (
             <article key={pessoa.nome} className="grid h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[0.85fr_1.15fr]">
-              <div className="overflow-hidden bg-secondary">
-                <img src={pessoa.foto} alt={`${pessoa.nome}, gerência da Alpha7 Imóveis`} width={pessoa.largura} height={pessoa.altura} loading="lazy" decoding="async" className="aspect-[3/5] w-full object-cover object-top sm:aspect-auto sm:h-full sm:min-h-[34rem]" />
+              <div className="px-6 py-6 sm:p-0">
+                <img src={pessoa.foto} alt={`${pessoa.nome}, gerência da Alpha7 Imóveis`} width={pessoa.largura} height={pessoa.altura} loading="lazy" decoding="async" className="mx-auto block h-auto w-full max-w-[14rem] rounded-lg object-cover object-top shadow-card ring-1 ring-border sm:mx-0 sm:max-w-none sm:rounded-none sm:shadow-none sm:ring-0 sm:h-full sm:min-h-[34rem]" />
               </div>
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Gerência Alpha7</p>
