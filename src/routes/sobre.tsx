@@ -4,24 +4,11 @@ import { loadPublicOrigin } from "@/lib/public-loaders";
 import { IndependentNotice, SectionHeading } from "@/components/site/Content";
 import { OfficeMap, OfficeMapsLink } from "@/components/site/MapEmbed";
 import { SITE } from "@/config/site";
-import williamAsset from "@/assets/gerencia-william.webp.asset.json";
 import celeidyAsset from "@/assets/gerencia-celeidy.webp.asset.json";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const GERENCIA = [
-  {
-    nome: "William",
-    foto: williamAsset.url,
-    largura: 358,
-    altura: 860,
-    topicos: [
-      "Há 8 anos iniciou no mercado imobiliário",
-      "Atuou como corretor e coordenador de vendas",
-      "3 anos como gerente",
-    ],
-    frase: "Tudo na vida é sobre propósito, evolução e coragem para recomeçar. E eu sou prova de que é possível!",
-  },
   {
     nome: "Celeidy",
     foto: celeidyAsset.url,
@@ -90,8 +77,8 @@ function SobrePage() {
       </section>
 
       <section className="site-container py-16 md:py-24">
-        <SectionHeading eyebrow="Nossa gerência" title="Experiência que acompanha cada escolha" description="Conheça os gerentes da Alpha7 e a experiência que eles levam ao atendimento de cada comprador." />
-        <div className="mt-10 grid items-stretch gap-7 lg:grid-cols-2">
+        <SectionHeading eyebrow="Nossa gerência" title="Experiência que acompanha cada escolha" description="Conheça a gerente da Alpha7 e a experiência que ela leva ao atendimento de cada comprador." />
+        <div className="mt-10 grid max-w-2xl items-stretch gap-7">
           {GERENCIA.map((pessoa) => (
             <article key={pessoa.nome} className="grid h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[0.85fr_1.15fr]">
               <div className="overflow-hidden bg-secondary">
