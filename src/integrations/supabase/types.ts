@@ -22,6 +22,7 @@ export type Database = {
           nome: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           autorizacao_status?: string
           created_at?: string
@@ -63,11 +64,12 @@ export type Database = {
           slug: string
           status_obra: Database["public"]["Enums"]["status_obra"]
           texto_legal: string | null
-          tipologias: Json
+          tipologias: NonNullable<Json>
           updated_at: string
           vagas: string | null
           zona: Database["public"]["Enums"]["zona_sp"]
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           bairro: string
@@ -92,7 +94,7 @@ export type Database = {
           slug: string
           status_obra: Database["public"]["Enums"]["status_obra"]
           texto_legal?: string | null
-          tipologias?: Json
+          tipologias?: NonNullable<Json>
           updated_at?: string
           vagas?: string | null
           zona: Database["public"]["Enums"]["zona_sp"]
@@ -121,7 +123,7 @@ export type Database = {
           slug?: string
           status_obra?: Database["public"]["Enums"]["status_obra"]
           texto_legal?: string | null
-          tipologias?: Json
+          tipologias?: NonNullable<Json>
           updated_at?: string
           vagas?: string | null
           zona?: Database["public"]["Enums"]["zona_sp"]
@@ -147,6 +149,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           empreendimento_id?: string | null
@@ -185,11 +188,12 @@ export type Database = {
           evento_id: string | null
           id: string
           lead_id: string | null
-          payload: Json
+          payload: NonNullable<Json>
           status: string
           tentativas: number
           ultimo_erro: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destino: string
@@ -197,7 +201,7 @@ export type Database = {
           evento_id?: string | null
           id?: string
           lead_id?: string | null
-          payload: Json
+          payload: NonNullable<Json>
           status?: string
           tentativas?: number
           ultimo_erro?: string | null
@@ -209,7 +213,7 @@ export type Database = {
           evento_id?: string | null
           id?: string
           lead_id?: string | null
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string
           tentativas?: number
           ultimo_erro?: string | null
@@ -256,6 +260,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           aceite_privacidade?: boolean
           codigo_ref: string
