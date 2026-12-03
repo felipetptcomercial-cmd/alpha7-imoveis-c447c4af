@@ -29,6 +29,13 @@
       "when": 1794931689759,
       "tag": "0003_hide_construtoras_status",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796324955865,
+      "tag": "0004_restrict_construtoras_public_read",
+      "breakpoints": true
     }
   ]
 }

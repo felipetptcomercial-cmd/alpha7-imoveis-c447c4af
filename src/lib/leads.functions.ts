@@ -41,10 +41,10 @@ export const submitLead = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-    let query = supabaseAdmin.from("leads").select("codigo_ref").eq("telefone", telefone).gte("created_at", since).limit(1);
+    let query = supabaseAdmin.from("leads").select("id", { head: true, count: "exact" }).eq("telefone", telefone).gte("created_at", since);
     query = empId ? query.eq("empreendimento_id", empId) : query.is("empreendimento_id", null);
-    const { data: duplicate } = await query;
-    if (duplicate?.[0]) return { ok: true as const, codigo_ref: duplicate[0].codigo_ref, duplicate: true };
+    const { count: duplicateCount } = await query;
+    if ((duplicateCount ?? 0) > 0) return { ok: true as const, codigo_ref: genRefCode() };
 
     const codigo_ref = genRefCode();
     const lead = {
