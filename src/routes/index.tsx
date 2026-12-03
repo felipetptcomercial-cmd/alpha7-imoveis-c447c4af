@@ -49,7 +49,7 @@ function Index() {
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-gold-light">Minha Casa Minha Vida | São Paulo</p>
             <div className="gold-rule mt-5" />
             <h1 className="mt-6 max-w-2xl text-[2.65rem] font-bold leading-[1.04] md:text-6xl">Seu imóvel começa com uma escolha bem orientada.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-background/70">Seu sonho tem um endereço. Sua conquista tem um nome: Alpha 7 Imóveis.</p>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-background/70">{"Seu sonho tem um endereço. \nSua conquista tem um nome: Alpha7 Imóveis."}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#contato" className={cn(buttonVariants({ size: "xl" }), "border border-gold/50")}>Quero atendimento<ArrowRight /></a>
               <Link to="/imoveis" className={cn(buttonVariants({ variant: "accent", size: "xl" }))}>Ver empreendimentos</Link>
@@ -106,13 +106,13 @@ function Index() {
 
       <section className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <SectionHeading eyebrow="Como funciona o atendimento" title="Você sabe qual é o próximo passo" description="Da primeira conversa às chaves, cada etapa é explicada antes da decisão." />
+          <SectionHeading eyebrow="Como funciona o atendimento" title="Você sabe qual é o próximo passo?" description="Da primeira conversa às chaves, cada etapa é explicada antes da decisão." />
           <Link to="/como-comprar" className="mt-7 inline-flex items-center gap-2 font-bold text-gold-dark hover:underline">Conhecer o processo completo<ArrowRight className="size-4" /></Link>
         </div>
         <ol className="space-y-0 lg:col-span-7">
           {[
             { icon: MessageSquareText, title: "Conversa inicial", text: "Você conta seu objetivo, suas preferências e o momento da compra." },
-            { icon: Scale, title: "Comparação orientada", text: "Apresentamos opções e explicamos sobre o processo da compra com orientações de documentação necessário e condições." },
+            { icon: Scale, title: "Comparação orientada", text: "Apresentamos opções e explicamos sobre o processo da compra com orientações de documentação necessária e condições." },
             { icon: KeyRound, title: "Acompanhamento até as chaves", text: "Você recebe orientação desde o início da compra até o recebimento das chaves." },
           ].map(({ icon: Icon, title, text }, index) => (
             <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-5 border-t border-border py-6 first:border-t-0 first:pt-0 md:grid-cols-[3rem_2rem_1fr]">
@@ -129,7 +129,7 @@ function Index() {
           <SectionHeading dark eyebrow="Por que a Alpha7" title={"Liberdade para escolher.\nSegurança para conquistar."} description="Você fala com uma imobiliária independente que apresenta alternativas e acompanha todo o processo de sua compra." />
           <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-background/15 bg-background/15 sm:grid-cols-2 lg:grid-cols-4">
             <Why icon={<Handshake />} title={"Transparência em cada negociação "} text="As mesmas condições oferecidas pelas incorporadoras, com orientação profissional e acompanhamento personalizado durante sua compra." />
-            <Why icon={<Scale />} title="Opções para comparar" text="Alternativas de diferentes construtoras para avaliar localização, planta, estágio da obra, preço e condição." />
+            <Why icon={<Scale />} title="Opções para comparar" text="Alternativas de diferentes construtoras para avaliar melhor a sua escolha em localização, planta, estágio da obra, preço e condição." />
             <Why icon={<FileCheck2 />} title="Acessória documental completa" text="Orientação documental, suporte nas propostas e acompanhamento do financiamento até a conclusão da compra." />
             <Why icon={<ShieldCheck />} title={SITE.creci} text="Imobiliária registrada no Conselho Regional de Corretores de Imóveis." />
           </div>
