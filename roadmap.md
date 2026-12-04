@@ -6,4 +6,4 @@
 
 # Foto da gerente
 
-- [ ] Centralizar a foto da gerente e impedir que ela seja cortada no celular.
+- [x] Centralizar a foto da gerente e impedir que ela seja cortada no celular.

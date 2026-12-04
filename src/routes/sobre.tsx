@@ -77,8 +77,8 @@ function SobrePage() {
       </section>
 
       <section className="site-container py-16 md:py-24">
-        <SectionHeading eyebrow="Nossa gerência" title="Experiência que acompanha cada escolha" description="Conheça a gerente da Alpha7 e a experiência que ela leva ao atendimento de cada comprador." />
-        <div className="mt-10 grid max-w-4xl items-stretch gap-7">
+        <SectionHeading eyebrow="Nossa gerência" title="Experiência que acompanha cada escolha" description="Conheça a gerente da Alpha7 e a experiência que ela leva ao atendimento de cada comprador." center />
+        <div className="mx-auto mt-10 grid max-w-4xl items-stretch gap-7">
           {GERENCIA.map((pessoa) => (
             <article key={pessoa.nome} className="grid h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[1fr_1.05fr]">
               <div className="px-6 py-6 sm:p-0">

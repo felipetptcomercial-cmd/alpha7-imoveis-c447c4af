@@ -34,11 +34,11 @@ export function SeloMcmv({
   return <div className="inline-flex rounded-xl bg-card p-3 shadow-card">{selo}</div>;
 }
 
-export function SectionHeading({ eyebrow, title, description, dark = false }: { eyebrow?: string; title: string; description?: string; dark?: boolean }) {
+export function SectionHeading({ eyebrow, title, description, dark = false, center = false }: { eyebrow?: string; title: string; description?: string; dark?: boolean; center?: boolean }) {
   return (
-    <div className="max-w-2xl">
+    <div className={cn("max-w-2xl", center && "mx-auto text-center")}>
       {eyebrow && <p className={cn("text-[0.7rem] font-bold uppercase tracking-[0.2em]", dark ? "text-gold-light" : "text-gold-dark")}>{eyebrow}</p>}
-      <div className="gold-rule mt-4" />
+      <div className={cn("gold-rule mt-4", center && "mx-auto")} />
       <h2 className={cn("mt-5 whitespace-pre-line text-3xl font-bold leading-[1.12] md:text-[2.5rem]", dark && "text-background")}>{title}</h2>
       {description && <p className={cn("mt-4 text-base leading-7 text-muted-foreground md:text-lg", dark && "text-background/70")}>{description}</p>}
     </div>
