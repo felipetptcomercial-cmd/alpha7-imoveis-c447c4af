@@ -1,4 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { normalizePhoneBR } from "./phone";
 import { genRefCode } from "./reference";
 
@@ -24,6 +26,22 @@ export type LeadInput = {
 const clean = (value: unknown, length = 200) => (typeof value === "string" && value.trim() ? value.trim().slice(0, length) : null);
 const UUID = /^[0-9a-f-]{36}$/i;
 
+function publicClient() {
+  const url = process.env["SUPABASE_URL"]!;
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+  return createClient<Database>(url, key, {
+    auth: { persistSession: false },
+    global: {
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      },
+    },
+  });
+}
+
 export const submitLead = createServerFn({ method: "POST" })
   .inputValidator((data: LeadInput) => data)
   .handler(async ({ data }) => {
@@ -37,15 +55,24 @@ export const submitLead = createServerFn({ method: "POST" })
     if (!nome || nome.length < 2) return { ok: false as const, error: "Informe seu nome." };
     if (!telefone) return { ok: false as const, error: "Telefone inválido. Use DDD + número." };
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false as const, error: "E-mail inválido." };
-    const empId = data.empreendimento_id && UUID.test(data.empreendimento_id) ? data.empreendimento_id : null;
+    const requestedEmpId = data.empreendimento_id && UUID.test(data.empreendimento_id) ? data.empreendimento_id : null;
+
+    let empId: string | null = null;
+    let empNome: string | null = null;
+    if (requestedEmpId) {
+      const { data: empreendimento } = await publicClient()
+        .from("empreendimentos")
+        .select("id,nome")
+        .eq("id", requestedEmpId)
+        .or("ativo.eq.true,indisponivel.eq.true")
+        .maybeSingle();
+      if (empreendimento) {
+        empId = empreendimento.id;
+        empNome = empreendimento.nome;
+      }
+    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-    let query = supabaseAdmin.from("leads").select("id", { head: true, count: "exact" }).eq("telefone", telefone).gte("created_at", since);
-    query = empId ? query.eq("empreendimento_id", empId) : query.is("empreendimento_id", null);
-    const { count: duplicateCount } = await query;
-    if ((duplicateCount ?? 0) > 0) return { ok: true as const, codigo_ref: genRefCode() };
-
     const codigo_ref = genRefCode();
     const lead = {
       nome,
@@ -66,14 +93,11 @@ export const submitLead = createServerFn({ method: "POST" })
     };
     const { data: saved, error } = await supabaseAdmin.from("leads").insert(lead).select("id,created_at").single();
     if (error) {
+      if (error.code === "23505") {
+        return { ok: true as const, codigo_ref: genRefCode() };
+      }
       console.error("Falha ao salvar contato", error);
       return { ok: false as const, error: "Não conseguimos salvar agora. Tente novamente.", codigo_ref };
-    }
-
-    let empNome: string | null = null;
-    if (empId) {
-      const { data: empreendimento } = await supabaseAdmin.from("empreendimentos").select("nome").eq("id", empId).maybeSingle();
-      empNome = empreendimento?.nome ?? null;
     }
 
     // A fila é registrada antes da tentativa de envio. Nenhuma falha do CRM impede o sucesso.
