@@ -9,7 +9,7 @@ import { SITE } from "@/config/site";
 export const Route = createFileRoute("/como-comprar")({
   loader: () => loadPublicOrigin(),
   head: ({ loaderData: o = "" }) => {
-    const title = `Como comprar um apartamento novo | ${SITE.name}`;
+    const title = `Como comprar um imóvel novo ou usado | ${SITE.name}`;
     const description = "Conheça as etapas da compra: simulação, documentos, reserva, contrato, financiamento e entrega das chaves com orientação Alpha7.";
     const img = `${o}/images/alpha7-share.jpg`;
     return {

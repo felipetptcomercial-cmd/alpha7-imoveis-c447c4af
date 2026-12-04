@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   loader: () => loadPublicCatalog(),
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? "";
-    const title = `${SITE.name} | Apartamentos novos e Minha Casa Minha Vida`;
+    const title = `${SITE.name} | Imóveis novos e usados e Minha Casa Minha Vida`;
     const image = `${origin}/images/alpha7-share.jpg`;
     return {
       meta: [

@@ -23,8 +23,8 @@ export const Route = createFileRoute("/imoveis/")({
   loader: () => loadPublicCatalog(),
   head: ({ loaderData }) => {
     const origin = loaderData?.origin ?? "";
-    const title = `Apartamentos novos em São Paulo | ${SITE.name}`;
-    const description = "Compare apartamentos novos por região, dormitórios e estágio da obra. Receba orientação Alpha7 sobre Minha Casa Minha Vida.";
+    const title = `Imóveis novos e usados em São Paulo | ${SITE.name}`;
+    const description = "Compare imóveis novos e usados por região, dormitórios e estágio da obra. Receba orientação Alpha7 sobre Minha Casa Minha Vida.";
     const image = `${origin}/images/alpha7-share.jpg`;
     return {
       meta: [

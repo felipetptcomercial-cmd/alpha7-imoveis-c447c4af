@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sobre")({
   loader: () => loadPublicOrigin(),
   head: ({ loaderData: origin = "" }) => {
     const title = `Sobre a ${SITE.name} | ${SITE.creci}`;
-    const description = "Conheça a Alpha7 Imóveis, imobiliária independente especializada em apartamentos novos e Minha Casa Minha Vida em São Paulo.";
+    const description = "Conheça a Alpha7 Imóveis, imobiliária independente especializada em imóveis novos e usados e Minha Casa Minha Vida em São Paulo.";
     const image = `${origin}/images/alpha7-share.jpg`;
     return {
       meta: [

@@ -11,5 +11,5 @@ export const SITE = {
   endereco: "Rua Antônio Moura Andrade, 46, São Paulo/SP",
   logoUrl: logoAsset.url,
   description:
-    "Apartamentos novos em São Paulo com as mesmas condições da construtora. Orientação sobre Minha Casa Minha Vida e atendimento sem custo por formulário.",
+    "Imóveis novos e usados em São Paulo com as mesmas condições da construtora. Orientação sobre Minha Casa Minha Vida e atendimento sem custo por formulário.",
 } as const;
