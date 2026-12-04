@@ -4,7 +4,7 @@ import { loadPublicOrigin } from "@/lib/public-loaders";
 import { IndependentNotice, SectionHeading } from "@/components/site/Content";
 import { OfficeMap, OfficeMapsLink } from "@/components/site/MapEmbed";
 import { SITE } from "@/config/site";
-import celeidyAsset from "@/assets/gerencia-celeidy.webp.asset.json";
+import celeidyAsset from "@/assets/gerencia-celeidy.png.asset.json";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,8 @@ const GERENCIA = [
   {
     nome: "Celeidy",
     foto: celeidyAsset.url,
-    largura: 363,
-    altura: 890,
+    largura: 559,
+    altura: 559,
     topicos: [
       "9 anos de experiência na corretagem imobiliária",
       "Gerente de vendas especialista no segmento econômico",
@@ -78,11 +78,11 @@ function SobrePage() {
 
       <section className="site-container py-16 md:py-24">
         <SectionHeading eyebrow="Nossa gerência" title="Experiência que acompanha cada escolha" description="Conheça a gerente da Alpha7 e a experiência que ela leva ao atendimento de cada comprador." />
-        <div className="mt-10 grid max-w-2xl items-stretch gap-7">
+        <div className="mt-10 grid max-w-4xl items-stretch gap-7">
           {GERENCIA.map((pessoa) => (
-            <article key={pessoa.nome} className="grid h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[0.85fr_1.15fr]">
+            <article key={pessoa.nome} className="grid h-full overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:grid-cols-[1fr_1.05fr]">
               <div className="px-6 py-6 sm:p-0">
-                <img src={pessoa.foto} alt={`${pessoa.nome}, gerência da Alpha7 Imóveis`} width={pessoa.largura} height={pessoa.altura} loading="lazy" decoding="async" className="mx-auto block h-auto w-full max-w-[14rem] rounded-lg object-cover object-top shadow-card ring-1 ring-border sm:mx-0 sm:max-w-none sm:rounded-none sm:shadow-none sm:ring-0 sm:h-full sm:min-h-[34rem]" />
+                <img src={pessoa.foto} alt={`${pessoa.nome}, gerência da Alpha7 Imóveis`} width={pessoa.largura} height={pessoa.altura} loading="lazy" decoding="async" className="mx-auto block h-auto w-full max-w-[19rem] rounded-lg object-cover object-top shadow-card ring-1 ring-border sm:mx-0 sm:aspect-auto sm:h-full sm:max-w-none sm:min-h-0 sm:rounded-none sm:shadow-none sm:ring-0 sm:w-full" />
               </div>
               <div className="flex flex-1 flex-col p-6 md:p-8">
                 <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-gold-dark">Gerência Alpha7</p>
@@ -92,7 +92,7 @@ function SobrePage() {
                     <li key={topico} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"><span aria-hidden="true" className="mt-[0.65rem] size-1.5 shrink-0 rounded-full bg-gold" />{topico}</li>
                   ))}
                 </ul>
-                <div className="mt-7 flex flex-1 items-end">
+                <div className="mt-7 flex items-end">
                   <blockquote className="border-l-2 border-gold pl-5 font-display text-lg leading-7 text-foreground">“{pessoa.frase}”</blockquote>
                 </div>
               </div>
