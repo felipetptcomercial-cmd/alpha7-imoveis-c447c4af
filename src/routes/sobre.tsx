@@ -15,7 +15,7 @@ const GERENCIA = [
     largura: 559,
     altura: 559,
     topicos: [
-      "9 anos de experiência na corretagem imobiliária",
+      "10 anos de experiência na corretagem imobiliária",
       "Gerente de vendas especialista no segmento econômico",
       "4 anos como corretora campeã de vendas",
       "5 anos como gerente campeã de vendas",
