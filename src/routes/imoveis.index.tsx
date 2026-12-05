@@ -56,7 +56,7 @@ function ImoveisPage() {
         <div className="site-container py-14 md:py-20">
           <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-dark">Catálogo Alpha7</p>
           <div className="gold-rule mt-4" />
-          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Apartamentos novos em São Paulo</h1>
+          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Imóveis em São Paulo</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">Compare região, dormitórios e estágio da obra. Quando encontrar uma opção interessante, peça atendimento para conhecer as condições.</p>
         </div>
       </section>
