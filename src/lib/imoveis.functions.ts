@@ -4,7 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
 // Área e dormitórios chegam do catálogo como TEXTO (ex.: "33 a 35 m²", "2 dormitórios").
-export type Tipologia = { dorms?: string | number | null; area_m2?: string | number | null; descricao?: string };
+// `plantas`: imagens das plantas (public/imoveis/<slug>/pNN.webp) daquela tipologia, quando houver.
+export type Tipologia = { dorms?: string | number | null; area_m2?: string | number | null; descricao?: string; plantas?: string[] | null };
 export type Empreendimento = {
   id: string;
   slug: string;
