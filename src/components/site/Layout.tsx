@@ -24,7 +24,7 @@ function ContactStrip() {
         <div className="flex items-center gap-2 text-background/75">
           <MapPin className="size-3.5 text-gold-light" />
           <span>Atendimento presencial e online</span>
-          <span className="hidden lg:inline">| {SITE.endereco}</span>
+          <span className="hidden lg:inline">| {SITE.enderecoCurto}</span>
         </div>
         <div className="flex items-center gap-4">
           <Link to="/minha-casa-minha-vida" className="hidden text-gold-light hover:underline sm:inline">Minha Casa Minha Vida</Link>

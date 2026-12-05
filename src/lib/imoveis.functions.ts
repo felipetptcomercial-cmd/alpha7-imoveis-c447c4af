@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { SITE } from "@/config/site";
 
 // Área e dormitórios chegam do catálogo como TEXTO (ex.: "33 a 35 m²", "2 dormitórios").
 // `plantas`: imagens das plantas (public/imoveis/<slug>/pNN.webp) daquela tipologia, quando houver.
@@ -57,8 +58,14 @@ function publicClient() {
 function origin() {
   const request = getRequest();
   const url = new URL(request.url);
-  const sandboxHost = url.hostname === "localhost" ? request.headers.get("x-forwarded-host") : null;
-  return sandboxHost ? `https://${sandboxHost}` : url.origin;
+  // Em desenvolvimento (localhost) usa o endereço da própria requisição.
+  if (url.hostname === "localhost") {
+    const sandboxHost = request.headers.get("x-forwarded-host");
+    return sandboxHost ? `https://${sandboxHost}` : url.origin;
+  }
+  // Publicado: canonical, og:url e imagens sempre no domínio oficial,
+  // para a cópia em *.lovable.app não competir com o site no Google.
+  return SITE.url;
 }
 
 export const getOrigin = createServerFn({ method: "GET" }).handler(async () => origin());
