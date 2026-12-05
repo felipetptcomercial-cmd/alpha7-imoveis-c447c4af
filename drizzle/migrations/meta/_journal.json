@@ -43,6 +43,13 @@
       "when": 1796419375865,
       "tag": "0005_leads_dedup_daily_index",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796433588875,
+      "tag": "0006_add_tipo_imovel",
+      "breakpoints": true
     }
   ]
 }

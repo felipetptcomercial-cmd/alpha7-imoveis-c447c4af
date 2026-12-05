@@ -64,6 +64,7 @@ export type Database = {
           slug: string
           status_obra: Database["public"]["Enums"]["status_obra"]
           texto_legal: string | null
+          tipo: Database["public"]["Enums"]["tipo_imovel"]
           tipologias: NonNullable<Json>
           updated_at: string
           vagas: string | null
@@ -94,6 +95,7 @@ export type Database = {
           slug: string
           status_obra: Database["public"]["Enums"]["status_obra"]
           texto_legal?: string | null
+          tipo?: Database["public"]["Enums"]["tipo_imovel"]
           tipologias?: NonNullable<Json>
           updated_at?: string
           vagas?: string | null
@@ -123,6 +125,7 @@ export type Database = {
           slug?: string
           status_obra?: Database["public"]["Enums"]["status_obra"]
           texto_legal?: string | null
+          tipo?: Database["public"]["Enums"]["tipo_imovel"]
           tipologias?: NonNullable<Json>
           updated_at?: string
           vagas?: string | null
@@ -330,6 +333,7 @@ export type Database = {
       lead_status: "novo" | "contatado" | "em_atendimento" | "descartado"
       programa_hab: "MCMV" | "HIS" | "Outro"
       status_obra: "Lançamento" | "Em obras" | "Pronto para morar"
+      tipo_imovel: "Apartamento" | "Casa" | "Sobrado"
       zona_sp:
         | "Zona Leste"
         | "Zona Oeste"
@@ -467,6 +471,7 @@ export const Constants = {
       lead_status: ["novo", "contatado", "em_atendimento", "descartado"],
       programa_hab: ["MCMV", "HIS", "Outro"],
       status_obra: ["Lançamento", "Em obras", "Pronto para morar"],
+      tipo_imovel: ["Apartamento", "Casa", "Sobrado"],
       zona_sp: [
         "Zona Leste",
         "Zona Oeste",
