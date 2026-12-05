@@ -1,10 +1,11 @@
 import { createFileRoute, notFound, Link, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { AlertTriangle, ArrowLeft, MapPin } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Expand, MapPin } from "lucide-react";
 import { areaText, dormsText } from "@/lib/area";
 import { loadPublicEmpreendimento } from "@/lib/public-loaders";
 import { ImovelCard, StatusBadge, dormsLabel, areaLabel } from "@/components/site/ImovelCard";
 import { LeadForm } from "@/components/site/LeadForm";
+import { PhotoLightbox } from "@/components/site/PhotoLightbox";
 import { SITE } from "@/config/site";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -53,6 +54,7 @@ export const Route = createFileRoute("/imoveis/$slug")({
 function Detalhe() {
   const { item, similares, opcoes, loadError } = Route.useLoaderData();
   const [index, setIndex] = useState(0);
+  const [fullscreen, setFullscreen] = useState(false);
   if (loadError) return <DetailLoadError />;
   if (!item) return null;
   const photos = [item.capa_url, ...item.galeria].filter((value, position, all): value is string => !!value && all.indexOf(value) === position);
@@ -69,9 +71,15 @@ function Detalhe() {
       )}
       <div className="site-container pt-6 md:pt-8">
         <Link to="/imoveis" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-gold-dark"><ArrowLeft className="size-4" />Voltar aos empreendimentos</Link>
-        <div className="overflow-hidden rounded-xl bg-muted">
-          {photos[index] && <img src={photos[index]} alt={`${item.nome} | imagem ilustrativa`} width={1200} height={630} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />}
+        <div className="relative overflow-hidden rounded-xl bg-muted">
+          {photos[index] && (
+            <button type="button" onClick={() => setFullscreen(true)} aria-label="Ver imagem em tela cheia" className="group block w-full cursor-zoom-in">
+              <img src={photos[index]} alt={`${item.nome} | imagem ilustrativa`} width={1200} height={630} className="aspect-[16/9] w-full object-cover md:aspect-[21/9]" />
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white transition group-hover:bg-black/80"><Expand className="size-4" />Tela cheia</span>
+            </button>
+          )}
         </div>
+        <PhotoLightbox photos={photos} index={index} open={fullscreen} title={item.nome} onOpenChange={setFullscreen} onIndexChange={setIndex} />
         {photos.length > 1 && (
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {photos.map((photo, photoIndex) => (
