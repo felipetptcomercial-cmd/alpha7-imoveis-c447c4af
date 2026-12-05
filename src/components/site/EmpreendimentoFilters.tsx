@@ -1,4 +1,4 @@
-import { DORMS, STATUS_OBRA, ZONAS, type CatalogFilters } from "@/lib/catalog-filters";
+import { DORMS, STATUS_OBRA, TIPOS, ZONAS, type CatalogFilters } from "@/lib/catalog-filters";
 import { cn } from "@/lib/utils";
 
 type FilterKey = keyof CatalogFilters;
@@ -10,6 +10,7 @@ export function EmpreendimentoFilters({ filters, onChange }: { filters: CatalogF
 
   return (
     <div className="space-y-5 border-y border-border py-6">
+      <FilterRow label="Tipo" options={TIPOS} current={filters.tipo} onSelect={(value) => update("tipo", value)} />
       <FilterRow label="Região" options={ZONAS} current={filters.zona} onSelect={(value) => update("zona", value)} />
       <FilterRow label="Dormitórios" options={DORMS} current={filters.dorms} onSelect={(value) => update("dorms", value)} />
       <FilterRow label="Obra" options={STATUS_OBRA} current={filters.status} onSelect={(value) => update("status", value)} />

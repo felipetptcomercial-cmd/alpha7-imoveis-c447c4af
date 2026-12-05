@@ -4,7 +4,7 @@ import { loadPublicCatalog } from "@/lib/public-loaders";
 import { ImovelCard } from "@/components/site/ImovelCard";
 import { EmpreendimentoFilters } from "@/components/site/EmpreendimentoFilters";
 import { CatalogLoadNotice } from "@/components/site/CatalogLoadNotice";
-import { DORMS, STATUS_OBRA, ZONAS, filterEmpreendimentos, type CatalogFilters, type Dorm, type StatusObra, type Zona } from "@/lib/catalog-filters";
+import { DORMS, STATUS_OBRA, TIPOS, ZONAS, filterEmpreendimentos, type CatalogFilters, type Dorm, type StatusObra, type Tipo, type Zona } from "@/lib/catalog-filters";
 import { SectionHeading } from "@/components/site/Content";
 import { SITE } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -15,6 +15,7 @@ type ImoveisSearch = CatalogFilters;
 export const Route = createFileRoute("/imoveis/")({
   validateSearch: (input): ImoveisSearch => {
     const result: ImoveisSearch = {};
+    if (TIPOS.includes(input["tipo"] as Tipo)) result.tipo = input["tipo"] as Tipo;
     if (ZONAS.includes(input["zona"] as Zona)) result.zona = input["zona"] as Zona;
     if (DORMS.includes(input["dorms"] as Dorm)) result.dorms = input["dorms"] as Dorm;
     if (STATUS_OBRA.includes(input["status"] as StatusObra)) result.status = input["status"] as StatusObra;
@@ -48,7 +49,7 @@ function ImoveisPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const filtered = filterEmpreendimentos(items, search);
-  const hasFilters = Boolean(search.zona || search.dorms || search.status);
+  const hasFilters = Boolean(search.tipo || search.zona || search.dorms || search.status);
 
   return (
     <>
@@ -57,7 +58,7 @@ function ImoveisPage() {
           <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-gold-dark">Catálogo Alpha7</p>
           <div className="gold-rule mt-4" />
           <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight md:text-5xl">Imóveis em São Paulo</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">Compare região, dormitórios e estágio da obra. Quando encontrar uma opção interessante, peça atendimento para conhecer as condições.</p>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">Compare tipo de imóvel, região, dormitórios e estágio da obra. Quando encontrar uma opção interessante, peça atendimento para conhecer as condições.</p>
         </div>
       </section>
 
