@@ -10,6 +10,7 @@ export type Empreendimento = {
   id: string;
   slug: string;
   nome: string;
+  tipo: string;
   zona: string;
   bairro: string;
   cidade: string;
@@ -35,7 +36,7 @@ export type Empreendimento = {
 
 export type EmpreendimentoOption = { id: string; nome: string };
 
-const COLS = "id,slug,nome,zona,bairro,cidade,endereco,tipologias,dorms_min,dorms_max,vagas,status_obra,previsao_entrega,programa,lazer,texto_legal,registro_incorporacao,capa_url,og_image_url,galeria,fonte_mes,indisponivel,ativo,construtora:construtoras(nome,slug)";
+const COLS = "id,slug,nome,tipo,zona,bairro,cidade,endereco,tipologias,dorms_min,dorms_max,vagas,status_obra,previsao_entrega,programa,lazer,texto_legal,registro_incorporacao,capa_url,og_image_url,galeria,fonte_mes,indisponivel,ativo,construtora:construtoras(nome,slug)";
 
 function publicClient() {
   const url = process.env["SUPABASE_URL"]!;
