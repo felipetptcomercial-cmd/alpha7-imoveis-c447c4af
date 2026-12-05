@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE } from "@/config/site";
+import { TRACKING } from "@/config/tracking";
 import { loadPublicOrigin } from "@/lib/public-loaders";
 
 export const Route = createFileRoute("/privacidade")({
@@ -46,6 +47,12 @@ function Privacidade() {
         <p>Usamos seus dados para atender à sua solicitação, entrar em contato, apresentar empreendimentos e conduzir o atendimento. Ofertas da Alpha7 só são enviadas se você marcar a opção “Quero receber ofertas da Alpha7”. Você pode cancelar a qualquer momento.</p>
         <h2>Compartilhamento</h2>
         <p>Para viabilizar o atendimento, seus dados podem ser compartilhados com a construtora ou incorporadora do empreendimento de interesse e com o correspondente de crédito responsável pela análise de financiamento. Também podemos usar fornecedores de tecnologia que apoiam nosso atendimento e nossa gestão de contatos. Não vendemos seus dados.</p>
+        {(TRACKING.metaPixelId || TRACKING.ga4MeasurementId) && (
+          <>
+            <h2>Cookies e medição de audiência</h2>
+            <p>Usamos cookies e tecnologias semelhantes de {[TRACKING.ga4MeasurementId && "Google Analytics", TRACKING.metaPixelId && "Meta (Facebook e Instagram)"].filter(Boolean).join(" e ")} para medir visitas, entender quais páginas e empreendimentos interessam mais e avaliar nossos anúncios. Essas ferramentas registram dados de navegação, como páginas vistas e cliques em botões de contato, e não recebem seu nome, telefone ou e-mail pelo formulário. Você pode bloquear ou apagar cookies nas configurações do seu navegador.</p>
+          </>
+        )}
         <h2>Retenção</h2>
         <p>Mantemos os dados pelo tempo necessário ao atendimento e ao cumprimento de obrigações legais, ou até você solicitar a exclusão, quando aplicável.</p>
         <h2>Seus direitos</h2>

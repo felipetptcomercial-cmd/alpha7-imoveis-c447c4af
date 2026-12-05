@@ -6,6 +6,7 @@ import { submitLead } from "@/lib/leads.functions";
 import { buildLeadMessage } from "@/lib/lead-message";
 import { maskPhoneBR, normalizePhoneBR } from "@/lib/phone";
 import { getAttribution } from "@/lib/tracking";
+import { trackLead } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,7 +66,10 @@ export function LeadForm({ empreendimento, empreendimentos = [], title = "Quero 
           ...getAttribution(),
         },
       });
-      if (result.ok) setDone(result.codigo_ref);
+      if (result.ok) {
+        trackLead({ codigo: result.codigo_ref, empreendimento: options.find((item) => item.id === empreendimentoId)?.nome });
+        setDone(result.codigo_ref);
+      }
       else {
         setError(result.error);
         setBusy(false);

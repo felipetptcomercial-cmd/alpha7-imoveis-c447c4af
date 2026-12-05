@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { listSlugs } from "@/lib/imoveis.functions";
+import { SITE } from "@/config/site";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const origin = "https://alpha7-imoveis.lovable.app";
+        const origin = SITE.url;
         const data = await listSlugs();
         const urls = [
           "/",
