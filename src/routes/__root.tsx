@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 import { Header, Footer } from "@/components/site/Layout";
 import { captureAttribution } from "@/lib/tracking";
 import { SITE } from "@/config/site";
+import { TRACKING } from "@/config/tracking";
+import { initAnalytics, listenContactClicks } from "@/lib/analytics";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -64,6 +66,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#161412" },
+      ...(TRACKING.googleSiteVerification.trim() ? [{ name: "google-site-verification", content: TRACKING.googleSiteVerification.trim() }] : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -91,6 +94,10 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => captureAttribution(), []);
+  useEffect(() => {
+    initAnalytics();
+    return listenContactClicks();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

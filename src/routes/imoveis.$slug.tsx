@@ -1,5 +1,6 @@
 import { createFileRoute, notFound, Link, useRouter } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackViewEmpreendimento } from "@/lib/analytics";
 import { AlertTriangle, ArrowLeft, Expand, MapPin } from "lucide-react";
 import { areaText, dormsText } from "@/lib/area";
 import { loadPublicEmpreendimento } from "@/lib/public-loaders";
@@ -58,6 +59,9 @@ function Detalhe() {
   const [plantas, setPlantas] = useState<string[]>([]);
   const [plantaIndex, setPlantaIndex] = useState(0);
   const [plantaOpen, setPlantaOpen] = useState(false);
+  useEffect(() => {
+    if (item) trackViewEmpreendimento({ id: item.id, slug: item.slug, nome: item.nome, bairro: item.bairro });
+  }, [item?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (loadError) return <DetailLoadError />;
   if (!item) return null;
   const photos = [item.capa_url, ...item.galeria].filter((value, position, all): value is string => !!value && all.indexOf(value) === position);
