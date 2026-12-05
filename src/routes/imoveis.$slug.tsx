@@ -9,6 +9,7 @@ import { LeadForm } from "@/components/site/LeadForm";
 import { PhotoLightbox } from "@/components/site/PhotoLightbox";
 import { SITE } from "@/config/site";
 import { empreendimentoLd } from "@/lib/structured-data";
+import { textoEmpreendimento } from "@/content/empreendimentos-textos";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/imoveis/$slug")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
         ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
-        ...(item.indisponivel ? [{ name: "robots", content: "noindex" }] : [{ "script:ld+json": empreendimentoLd(item, description) }]),
+        ...(item.indisponivel ? [{ name: "robots", content: "noindex" }] : [{ "script:ld+json": empreendimentoLd(item, textoEmpreendimento(item.slug)?.[0] ?? description) }]),
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -67,6 +68,7 @@ function Detalhe() {
   if (!item) return null;
   const photos = [item.capa_url, ...item.galeria].filter((value, position, all): value is string => !!value && all.indexOf(value) === position);
   const current = { id: item.id, nome: item.nome };
+  const texto = textoEmpreendimento(item.slug);
   const displayAddress = item.endereco?.replaceAll(" - ", ", ") ?? null;
   const mapsUrl = item.endereco ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.endereco)}` : null;
 
@@ -123,6 +125,15 @@ function Detalhe() {
               <Item label="Previsão de entrega da incorporadora" value={item.previsao_entrega ? formatDate(item.previsao_entrega) : item.status_obra === "Pronto para morar" ? "Pronto" : "Consulte"} />
             </dl>
           </section>
+
+          {texto && (
+            <section>
+              <h2 className="text-2xl font-bold">Sobre o {item.nome}</h2>
+              <div className="mt-4 max-w-3xl space-y-4 leading-7 text-muted-foreground">
+                {texto.map((paragrafo) => <p key={paragrafo}>{paragrafo}</p>)}
+              </div>
+            </section>
+          )}
 
           {(item.tipologias ?? []).length > 0 && (
             <section>

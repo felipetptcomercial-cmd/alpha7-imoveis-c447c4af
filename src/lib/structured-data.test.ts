@@ -68,3 +68,19 @@ describe("llms.txt", () => {
     expect(txt).toContain("CEP 08210-660");
   });
 });
+
+import { textoEmpreendimento, SLUGS_COM_TEXTO } from "@/content/empreendimentos-textos";
+
+describe("textos dos empreendimentos", () => {
+  it("cada texto tem empreendimento, região e fechamento", () => {
+    expect(SLUGS_COM_TEXTO.length).toBeGreaterThanOrEqual(50);
+    for (const slug of SLUGS_COM_TEXTO) {
+      const paragrafos = textoEmpreendimento(slug);
+      expect(paragrafos).toHaveLength(3);
+      for (const p of paragrafos ?? []) expect(p.length).toBeGreaterThan(80);
+    }
+  });
+  it("retorna null para slug sem texto", () => {
+    expect(textoEmpreendimento("nao-existe")).toBeNull();
+  });
+});
