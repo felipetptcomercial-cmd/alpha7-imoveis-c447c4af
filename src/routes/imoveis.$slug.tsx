@@ -8,6 +8,7 @@ import { ImovelCard, StatusBadge, dormsLabel, areaLabel } from "@/components/sit
 import { LeadForm } from "@/components/site/LeadForm";
 import { PhotoLightbox } from "@/components/site/PhotoLightbox";
 import { SITE } from "@/config/site";
+import { empreendimentoLd } from "@/lib/structured-data";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/imoveis/$slug")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
         ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
-        ...(item.indisponivel ? [{ name: "robots", content: "noindex" }] : []),
+        ...(item.indisponivel ? [{ name: "robots", content: "noindex" }] : [{ "script:ld+json": empreendimentoLd(item, description) }]),
       ],
       links: [{ rel: "canonical", href: url }],
     };

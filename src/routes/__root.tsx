@@ -14,6 +14,7 @@ import { captureAttribution } from "@/lib/tracking";
 import { SITE } from "@/config/site";
 import { TRACKING } from "@/config/tracking";
 import { initAnalytics, listenContactClicks } from "@/lib/analytics";
+import { realEstateAgentLd } from "@/lib/structured-data";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -64,8 +65,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: SITE.name },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE.url}/images/alpha7-share.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#161412" },
+      { "script:ld+json": realEstateAgentLd() },
       ...(TRACKING.googleSiteVerification.trim() ? [{ name: "google-site-verification", content: TRACKING.googleSiteVerification.trim() }] : []),
     ],
     links: [

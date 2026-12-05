@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComoComprarRouteImport } from './routes/como-comprar'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MinhaCasaMinhaVidaRouteImport } from './routes/minha-casa-minha-vida'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -33,6 +34,11 @@ const ComoComprarRoute = ComoComprarRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MinhaCasaMinhaVidaRoute = MinhaCasaMinhaVidaRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/como-comprar': typeof ComoComprarRoute
   '/contato': typeof ContatoRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/minha-casa-minha-vida': typeof MinhaCasaMinhaVidaRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/como-comprar': typeof ComoComprarRoute
   '/contato': typeof ContatoRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/minha-casa-minha-vida': typeof MinhaCasaMinhaVidaRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/como-comprar': typeof ComoComprarRoute
   '/contato': typeof ContatoRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/minha-casa-minha-vida': typeof MinhaCasaMinhaVidaRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/como-comprar'
     | '/contato'
+    | '/llms.txt'
     | '/minha-casa-minha-vida'
     | '/privacidade'
     | '/sitemap.xml'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/como-comprar'
     | '/contato'
+    | '/llms.txt'
     | '/minha-casa-minha-vida'
     | '/privacidade'
     | '/sitemap.xml'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/como-comprar'
     | '/contato'
+    | '/llms.txt'
     | '/minha-casa-minha-vida'
     | '/privacidade'
     | '/sitemap.xml'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ComoComprarRoute: typeof ComoComprarRoute
   ContatoRoute: typeof ContatoRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MinhaCasaMinhaVidaRoute: typeof MinhaCasaMinhaVidaRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/minha-casa-minha-vida': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComoComprarRoute: ComoComprarRoute,
   ContatoRoute: ContatoRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MinhaCasaMinhaVidaRoute: MinhaCasaMinhaVidaRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
