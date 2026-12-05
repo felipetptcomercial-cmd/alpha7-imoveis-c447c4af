@@ -55,6 +55,9 @@ function Detalhe() {
   const { item, similares, opcoes, loadError } = Route.useLoaderData();
   const [index, setIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  const [plantas, setPlantas] = useState<string[]>([]);
+  const [plantaIndex, setPlantaIndex] = useState(0);
+  const [plantaOpen, setPlantaOpen] = useState(false);
   if (loadError) return <DetailLoadError />;
   if (!item) return null;
   const photos = [item.capa_url, ...item.galeria].filter((value, position, all): value is string => !!value && all.indexOf(value) === position);
@@ -120,14 +123,38 @@ function Detalhe() {
             <section>
               <h2 className="text-2xl font-bold">Plantas e tipologias</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {(item.tipologias ?? []).map((tipologia, tipologiaIndex) => (
-                  <div key={tipologiaIndex} className="border-t border-gold/60 bg-card p-5">
-                    {areaText(tipologia.area_m2) && <p className="font-display text-2xl font-bold text-gold-dark">{areaText(tipologia.area_m2)}</p>}
-                    {dormsText(tipologia.dorms) && <p className="mt-1 font-semibold">{dormsText(tipologia.dorms)}</p>}
-                    {tipologia.descricao && <p className="mt-2 text-sm leading-6 text-muted-foreground">{tipologia.descricao}</p>}
-                  </div>
-                ))}
+                {(item.tipologias ?? []).map((tipologia, tipologiaIndex) => {
+                  const plantasTipologia = (tipologia.plantas ?? []).filter(Boolean);
+                  return (
+                    <div key={tipologiaIndex} className={cn("border-t border-gold/60 bg-card p-5", plantasTipologia.length > 0 && "sm:col-span-2")}>
+                      {areaText(tipologia.area_m2) && <p className="font-display text-2xl font-bold text-gold-dark">{areaText(tipologia.area_m2)}</p>}
+                      {dormsText(tipologia.dorms) && <p className="mt-1 font-semibold">{dormsText(tipologia.dorms)}</p>}
+                      {tipologia.descricao && <p className="mt-2 text-sm leading-6 text-muted-foreground">{tipologia.descricao}</p>}
+                      {plantasTipologia.length > 0 && (
+                        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                          {plantasTipologia.map((planta, plantaPosicao) => (
+                            <li key={planta}>
+                              <button
+                                type="button"
+                                onClick={() => { setPlantas(plantasTipologia); setPlantaIndex(plantaPosicao); setPlantaOpen(true); }}
+                                aria-label={`Ver planta ${plantaPosicao + 1} em tela cheia`}
+                                className="group relative block w-full cursor-zoom-in overflow-hidden rounded-md border border-border bg-white transition hover:border-gold-dark"
+                              >
+                                <img src={planta} alt={`Planta ${plantaPosicao + 1} | ${item.nome}`} loading="lazy" className="aspect-[4/3] w-full object-contain p-1" />
+                                <span className="absolute bottom-1.5 right-1.5 inline-flex items-center rounded-full bg-black/60 p-1.5 text-white transition group-hover:bg-black/80"><Expand className="size-3.5" /></span>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
+              {(item.tipologias ?? []).some((tipologia) => (tipologia.plantas ?? []).length > 0) && (
+                <p className="mt-2 text-xs text-muted-foreground">Plantas ilustrativas. Toque na planta para ver em tela cheia.</p>
+              )}
+              <PhotoLightbox photos={plantas} index={plantaIndex} open={plantaOpen} title={`${item.nome} | plantas`} onOpenChange={setPlantaOpen} onIndexChange={setPlantaIndex} />
             </section>
           )}
 
